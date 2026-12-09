@@ -38,7 +38,7 @@
   line-height: 1.25;
   padding: 7px 14px;
   border-radius: var(--sw-radius-md);
-  border: 1px solid var(--border);
+  border: 1px solid var(--input);
   background: var(--surface);
   color: var(--foreground);
   cursor: pointer;
@@ -82,6 +82,12 @@
 .sw-btn-danger {
   background: var(--danger);
   border-color: var(--danger);
+  color: var(--danger-foreground);
+}
+
+.sw-btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 85%, var(--foreground));
+  border-color: transparent;
   color: var(--danger-foreground);
 }
 
@@ -133,7 +139,7 @@ dialog.sw-dialog {
   max-width: min(560px, calc(100vw - 32px));
   width: 100%;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--input);
   border-radius: var(--sw-radius-lg);
   background: var(--surface);
   color: var(--foreground);
@@ -141,7 +147,7 @@ dialog.sw-dialog {
 }
 
 dialog.sw-dialog::backdrop {
-  background: rgb(6 15 18 / 0.55);
+  background: rgb(3 9 12 / 0.68);
 }
 
 @media (prefers-reduced-motion: reduce) {

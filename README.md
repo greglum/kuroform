@@ -2,11 +2,11 @@
 
 Portable coastal design system for React, plain CSS, Tailwind CSS v4, Tauri, and SwiftUI (macOS and iOS). Generated from one W3C DTCG 2025.10 token source with automated WCAG 2.2 AA and High Contrast (7:1) verification.
 
-See [DESIGN.md](DESIGN.md) for the portable product and agent contract, and open [specimen/index.html](specimen/index.html) locally to preview both surfaces (`oceanic` and `slate`), light/dark themes, and density modes.
+See [DESIGN.md](DESIGN.md) for the portable product and agent contract. To preview [specimen/index.html](specimen/index.html) over local HTTP (required for ES modules), run `python3 -m http.server 4173` in this repo and open `http://127.0.0.1:4173/specimen/`.
 
 ## What Ships in This Repo
 
-- **Single token source:** `tokens/source.json` -> generates W3C DTCG JSON (`tokens/dist/*.tokens.json`), CSS custom properties (`web/shelfwake.css`), Tailwind v4 `@theme inline` bridge (`web/tailwind.css`), typed ESM/TS exports (`web/tokens.mjs`), Apple Asset Catalog color sets (`Sources/Shelfwake/Resources/Shelfwake.xcassets`), and Swift 6 dynamic colors (`Sources/Shelfwake/Generated/ShelfwakePalette.swift`).
+- **Single token source:** `tokens/source.json` -> generates W3C DTCG color tokens (`tokens/dist/*.tokens.json`), CSS custom properties (`web/shelfwake.css`), Tailwind v4 `@theme inline` bridge (`web/tailwind.css`), typed ESM/TS exports (`web/tokens.mjs`), Apple Asset Catalog color sets (`Sources/Shelfwake/Resources/Shelfwake.xcassets`), and Swift 6 dynamic colors (`Sources/Shelfwake/Generated/ShelfwakePalette.swift`). Swift spacing, radii, and motion constants live in `Sources/Shelfwake/ShelfwakeMetrics.swift`.
 - **Two surfaces, four appearances each:** `oceanic` (warm paper + deep coastal blue-green) and `slate` (cool blue-grey workbench), verified for Light, Dark, Light High Contrast, and Dark High Contrast.
 - **Display typeface (`font/`):** `Shelfwake Title` v0.2 (Regular cut, WOFF2 + TTF + editable outlines) under SIL OFL 1.1.
 - **Opt-in UI & lint layers:** Zero-dependency `web/components.css`, `@greglum/design-lint` preset (`@greglum/shelfwake/design-lint`), and thin SwiftUI helpers (`Shelfwake`).
@@ -22,7 +22,7 @@ pnpm add github:greglum/shelfwake#v0.1.0
 Plain CSS / React / Tauri apps:
 
 ```ts
-import '@greglum/shelfwake/css'
+import '@greglum/shelfwake/shelfwake.css'
 import '@greglum/shelfwake/components.css' // optional primitives
 import '@greglum/shelfwake/font.css'       // optional Shelfwake Title display font
 import { applyShelfwakeTheme } from '@greglum/shelfwake'
@@ -38,7 +38,7 @@ Tailwind CSS v4 apps (import after `@import "tailwindcss";`):
 
 ```css
 @import "tailwindcss";
-@import "@greglum/shelfwake/css";
+@import "@greglum/shelfwake/shelfwake.css";
 @import "@greglum/shelfwake/tailwind.css";
 ```
 
@@ -84,8 +84,8 @@ struct ExampleCard: View {
                 .foregroundStyle(Color.shelfwakeSlate.mutedForeground)
         }
         .shelfwakeCard()
-        .shelfwakeSurface(.slate)
         .shelfwakeTint()
+        .shelfwakeSurface(.slate)
     }
 }
 ```

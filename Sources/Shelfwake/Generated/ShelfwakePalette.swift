@@ -115,6 +115,7 @@ public struct ShelfwakePalette: Sendable {
     public let darkHighContrastValues: ShelfwakeModeValues
 
     public init(
+        surfacePrefix: String = "sw",
         light: ShelfwakeModeValues,
         dark: ShelfwakeModeValues,
         lightHighContrast: ShelfwakeModeValues,
@@ -124,29 +125,45 @@ public struct ShelfwakePalette: Sendable {
         self.darkValues = dark
         self.lightHighContrastValues = lightHighContrast
         self.darkHighContrastValues = darkHighContrast
-        self.background = Self.dynamicColor(light: light.background, dark: dark.background, lightHC: lightHighContrast.background, darkHC: darkHighContrast.background)
-        self.panel = Self.dynamicColor(light: light.panel, dark: dark.panel, lightHC: lightHighContrast.panel, darkHC: darkHighContrast.panel)
-        self.surface = Self.dynamicColor(light: light.surface, dark: dark.surface, lightHC: lightHighContrast.surface, darkHC: darkHighContrast.surface)
-        self.muted = Self.dynamicColor(light: light.muted, dark: dark.muted, lightHC: lightHighContrast.muted, darkHC: darkHighContrast.muted)
-        self.elevated = Self.dynamicColor(light: light.elevated, dark: dark.elevated, lightHC: lightHighContrast.elevated, darkHC: darkHighContrast.elevated)
-        self.foreground = Self.dynamicColor(light: light.foreground, dark: dark.foreground, lightHC: lightHighContrast.foreground, darkHC: darkHighContrast.foreground)
-        self.mutedForeground = Self.dynamicColor(light: light.mutedForeground, dark: dark.mutedForeground, lightHC: lightHighContrast.mutedForeground, darkHC: darkHighContrast.mutedForeground)
-        self.border = Self.dynamicColor(light: light.border, dark: dark.border, lightHC: lightHighContrast.border, darkHC: darkHighContrast.border)
-        self.input = Self.dynamicColor(light: light.input, dark: dark.input, lightHC: lightHighContrast.input, darkHC: darkHighContrast.input)
-        self.primary = Self.dynamicColor(light: light.primary, dark: dark.primary, lightHC: lightHighContrast.primary, darkHC: darkHighContrast.primary)
-        self.primaryHover = Self.dynamicColor(light: light.primaryHover, dark: dark.primaryHover, lightHC: lightHighContrast.primaryHover, darkHC: darkHighContrast.primaryHover)
-        self.primaryForeground = Self.dynamicColor(light: light.primaryForeground, dark: dark.primaryForeground, lightHC: lightHighContrast.primaryForeground, darkHC: darkHighContrast.primaryForeground)
-        self.accent = Self.dynamicColor(light: light.accent, dark: dark.accent, lightHC: lightHighContrast.accent, darkHC: darkHighContrast.accent)
-        self.accentForeground = Self.dynamicColor(light: light.accentForeground, dark: dark.accentForeground, lightHC: lightHighContrast.accentForeground, darkHC: darkHighContrast.accentForeground)
-        self.ring = Self.dynamicColor(light: light.ring, dark: dark.ring, lightHC: lightHighContrast.ring, darkHC: darkHighContrast.ring)
-        self.success = Self.dynamicColor(light: light.success, dark: dark.success, lightHC: lightHighContrast.success, darkHC: darkHighContrast.success)
-        self.successForeground = Self.dynamicColor(light: light.successForeground, dark: dark.successForeground, lightHC: lightHighContrast.successForeground, darkHC: darkHighContrast.successForeground)
-        self.warning = Self.dynamicColor(light: light.warning, dark: dark.warning, lightHC: lightHighContrast.warning, darkHC: darkHighContrast.warning)
-        self.warningForeground = Self.dynamicColor(light: light.warningForeground, dark: dark.warningForeground, lightHC: lightHighContrast.warningForeground, darkHC: darkHighContrast.warningForeground)
-        self.danger = Self.dynamicColor(light: light.danger, dark: dark.danger, lightHC: lightHighContrast.danger, darkHC: darkHighContrast.danger)
-        self.dangerForeground = Self.dynamicColor(light: light.dangerForeground, dark: dark.dangerForeground, lightHC: lightHighContrast.dangerForeground, darkHC: darkHighContrast.dangerForeground)
-        self.ai = Self.dynamicColor(light: light.ai, dark: dark.ai, lightHC: lightHighContrast.ai, darkHC: darkHighContrast.ai)
-        self.aiForeground = Self.dynamicColor(light: light.aiForeground, dark: dark.aiForeground, lightHC: lightHighContrast.aiForeground, darkHC: darkHighContrast.aiForeground)
+        self.background = Self.dynamicColor(assetName: "\(surfacePrefix)_background", light: light.background, dark: dark.background, lightHC: lightHighContrast.background, darkHC: darkHighContrast.background)
+        self.panel = Self.dynamicColor(assetName: "\(surfacePrefix)_panel", light: light.panel, dark: dark.panel, lightHC: lightHighContrast.panel, darkHC: darkHighContrast.panel)
+        self.surface = Self.dynamicColor(assetName: "\(surfacePrefix)_surface", light: light.surface, dark: dark.surface, lightHC: lightHighContrast.surface, darkHC: darkHighContrast.surface)
+        self.muted = Self.dynamicColor(assetName: "\(surfacePrefix)_muted", light: light.muted, dark: dark.muted, lightHC: lightHighContrast.muted, darkHC: darkHighContrast.muted)
+        self.elevated = Self.dynamicColor(assetName: "\(surfacePrefix)_elevated", light: light.elevated, dark: dark.elevated, lightHC: lightHighContrast.elevated, darkHC: darkHighContrast.elevated)
+        self.foreground = Self.dynamicColor(assetName: "\(surfacePrefix)_foreground", light: light.foreground, dark: dark.foreground, lightHC: lightHighContrast.foreground, darkHC: darkHighContrast.foreground)
+        self.mutedForeground = Self.dynamicColor(assetName: "\(surfacePrefix)_muted_foreground", light: light.mutedForeground, dark: dark.mutedForeground, lightHC: lightHighContrast.mutedForeground, darkHC: darkHighContrast.mutedForeground)
+        self.border = Self.dynamicColor(assetName: "\(surfacePrefix)_border", light: light.border, dark: dark.border, lightHC: lightHighContrast.border, darkHC: darkHighContrast.border)
+        self.input = Self.dynamicColor(assetName: "\(surfacePrefix)_input", light: light.input, dark: dark.input, lightHC: lightHighContrast.input, darkHC: darkHighContrast.input)
+        self.primary = Self.dynamicColor(assetName: "\(surfacePrefix)_primary", light: light.primary, dark: dark.primary, lightHC: lightHighContrast.primary, darkHC: darkHighContrast.primary)
+        self.primaryHover = Self.dynamicColor(assetName: "\(surfacePrefix)_primary_hover", light: light.primaryHover, dark: dark.primaryHover, lightHC: lightHighContrast.primaryHover, darkHC: darkHighContrast.primaryHover)
+        self.primaryForeground = Self.dynamicColor(assetName: "\(surfacePrefix)_primary_foreground", light: light.primaryForeground, dark: dark.primaryForeground, lightHC: lightHighContrast.primaryForeground, darkHC: darkHighContrast.primaryForeground)
+        self.accent = Self.dynamicColor(assetName: "\(surfacePrefix)_accent", light: light.accent, dark: dark.accent, lightHC: lightHighContrast.accent, darkHC: darkHighContrast.accent)
+        self.accentForeground = Self.dynamicColor(assetName: "\(surfacePrefix)_accent_foreground", light: light.accentForeground, dark: dark.accentForeground, lightHC: lightHighContrast.accentForeground, darkHC: darkHighContrast.accentForeground)
+        self.ring = Self.dynamicColor(assetName: "\(surfacePrefix)_ring", light: light.ring, dark: dark.ring, lightHC: lightHighContrast.ring, darkHC: darkHighContrast.ring)
+        self.success = Self.dynamicColor(assetName: "\(surfacePrefix)_success", light: light.success, dark: dark.success, lightHC: lightHighContrast.success, darkHC: darkHighContrast.success)
+        self.successForeground = Self.dynamicColor(assetName: "\(surfacePrefix)_success_foreground", light: light.successForeground, dark: dark.successForeground, lightHC: lightHighContrast.successForeground, darkHC: darkHighContrast.successForeground)
+        self.warning = Self.dynamicColor(assetName: "\(surfacePrefix)_warning", light: light.warning, dark: dark.warning, lightHC: lightHighContrast.warning, darkHC: darkHighContrast.warning)
+        self.warningForeground = Self.dynamicColor(assetName: "\(surfacePrefix)_warning_foreground", light: light.warningForeground, dark: dark.warningForeground, lightHC: lightHighContrast.warningForeground, darkHC: darkHighContrast.warningForeground)
+        self.danger = Self.dynamicColor(assetName: "\(surfacePrefix)_danger", light: light.danger, dark: dark.danger, lightHC: lightHighContrast.danger, darkHC: darkHighContrast.danger)
+        self.dangerForeground = Self.dynamicColor(assetName: "\(surfacePrefix)_danger_foreground", light: light.dangerForeground, dark: dark.dangerForeground, lightHC: lightHighContrast.dangerForeground, darkHC: darkHighContrast.dangerForeground)
+        self.ai = Self.dynamicColor(assetName: "\(surfacePrefix)_ai", light: light.ai, dark: dark.ai, lightHC: lightHighContrast.ai, darkHC: darkHighContrast.ai)
+        self.aiForeground = Self.dynamicColor(assetName: "\(surfacePrefix)_ai_foreground", light: light.aiForeground, dark: dark.aiForeground, lightHC: lightHighContrast.aiForeground, darkHC: darkHighContrast.aiForeground)
+    }
+
+    public static func resolveRGB(
+        light: ShelfwakeRGB,
+        dark: ShelfwakeRGB,
+        lightHC: ShelfwakeRGB,
+        darkHC: ShelfwakeRGB,
+        isDark: Bool,
+        isHighContrast: Bool
+    ) -> ShelfwakeRGB {
+        switch (isDark, isHighContrast) {
+        case (true, true): darkHC
+        case (false, true): lightHC
+        case (true, false): dark
+        case (false, false): light
+        }
     }
 
     public func values(dark: Bool, highContrast: Bool) -> ShelfwakeModeValues {
@@ -168,12 +185,16 @@ public struct ShelfwakePalette: Sendable {
     }
 
     private static func dynamicColor(
+        assetName: String,
         light: ShelfwakeRGB,
         dark: ShelfwakeRGB,
         lightHC: ShelfwakeRGB,
         darkHC: ShelfwakeRGB
     ) -> Color {
         #if canImport(AppKit) && !targetEnvironment(macCatalyst)
+        if let named = NSColor(named: NSColor.Name(assetName), bundle: .module) {
+            return Color(nsColor: named)
+        }
         let nsColor = NSColor(name: nil) { appearance in
             let best = appearance.bestMatch(from: [
                 .accessibilityHighContrastDarkAqua,
@@ -183,27 +204,18 @@ public struct ShelfwakePalette: Sendable {
             ])
             let isDark = best == .darkAqua || best == .accessibilityHighContrastDarkAqua || appearance.name.rawValue.contains("Dark")
             let isHC = best == .accessibilityHighContrastAqua || best == .accessibilityHighContrastDarkAqua || appearance.name.rawValue.contains("Accessibility") || NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
-            let chosen: ShelfwakeRGB
-            switch (isDark, isHC) {
-            case (true, true): chosen = darkHC
-            case (false, true): chosen = lightHC
-            case (true, false): chosen = dark
-            case (false, false): chosen = light
-            }
+            let chosen = Self.resolveRGB(light: light, dark: dark, lightHC: lightHC, darkHC: darkHC, isDark: isDark, isHighContrast: isHC)
             return NSColor(srgbRed: chosen.red, green: chosen.green, blue: chosen.blue, alpha: 1)
         }
         return Color(nsColor: nsColor)
         #elseif canImport(UIKit)
+        if let named = UIColor(named: assetName, in: .module, compatibleWith: nil) {
+            return Color(uiColor: named)
+        }
         let uiColor = UIColor { traits in
             let isDark = traits.userInterfaceStyle == .dark
-            let isHighContrast = traits.accessibilityContrast == .high
-            let chosen: ShelfwakeRGB
-            switch (isDark, isHighContrast) {
-            case (true, true): chosen = darkHC
-            case (false, true): chosen = lightHC
-            case (true, false): chosen = dark
-            case (false, false): chosen = light
-            }
+            let isHC = traits.accessibilityContrast == .high
+            let chosen = Self.resolveRGB(light: light, dark: dark, lightHC: lightHC, darkHC: darkHC, isDark: isDark, isHighContrast: isHC)
             return UIColor(red: chosen.red, green: chosen.green, blue: chosen.blue, alpha: 1)
         }
         return Color(uiColor: uiColor)
@@ -213,6 +225,7 @@ public struct ShelfwakePalette: Sendable {
     }
 
     public static let oceanic = ShelfwakePalette(
+        surfacePrefix: "sw",
         light: ShelfwakeModeValues(
             background: (0.968627, 0.960784, 0.929412),
             panel: (0.929412, 0.917647, 0.878431),
@@ -316,6 +329,7 @@ public struct ShelfwakePalette: Sendable {
     )
 
     public static let slate = ShelfwakePalette(
+        surfacePrefix: "sw_slate",
         light: ShelfwakeModeValues(
             background: (0.929412, 0.945098, 0.952941),
             panel: (0.890196, 0.913725, 0.925490),

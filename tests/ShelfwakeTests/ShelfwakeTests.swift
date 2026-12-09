@@ -73,12 +73,29 @@ final class ShelfwakeTests: XCTestCase {
         XCTAssertNotNil(ShelfwakeMotion.completionSpring(reduceMotion: true))
     }
 
-    func testAllFourModeLookupsMatchValues() {
+    func testAllFourModeLookupsAndResolveRGBMatchValues() {
         let palette = ShelfwakePalette.oceanic
         XCTAssertEqual(palette.values(dark: false, highContrast: false).primary.red, palette.lightValues.primary.red, accuracy: 0.0001)
         XCTAssertEqual(palette.values(dark: true, highContrast: false).primary.red, palette.darkValues.primary.red, accuracy: 0.0001)
         XCTAssertEqual(palette.values(dark: false, highContrast: true).primary.red, palette.lightHighContrastValues.primary.red, accuracy: 0.0001)
         XCTAssertEqual(palette.values(dark: true, highContrast: true).primary.red, palette.darkHighContrastValues.primary.red, accuracy: 0.0001)
+
+        let l = palette.lightValues.primary
+        let d = palette.darkValues.primary
+        let lhc = palette.lightHighContrastValues.primary
+        let dhc = palette.darkHighContrastValues.primary
+        XCTAssertEqual(ShelfwakePalette.resolveRGB(light: l, dark: d, lightHC: lhc, darkHC: dhc, isDark: false, isHighContrast: false).red, l.red, accuracy: 0.0001)
+        XCTAssertEqual(ShelfwakePalette.resolveRGB(light: l, dark: d, lightHC: lhc, darkHC: dhc, isDark: true, isHighContrast: false).red, d.red, accuracy: 0.0001)
+        XCTAssertEqual(ShelfwakePalette.resolveRGB(light: l, dark: d, lightHC: lhc, darkHC: dhc, isDark: false, isHighContrast: true).red, lhc.red, accuracy: 0.0001)
+        XCTAssertEqual(ShelfwakePalette.resolveRGB(light: l, dark: d, lightHC: lhc, darkHC: dhc, isDark: true, isHighContrast: true).red, dhc.red, accuracy: 0.0001)
+
+        let resolved = palette.color(\.primary, colorScheme: .dark, contrast: .increased)
+        var env = EnvironmentValues()
+        env.colorScheme = .dark
+        let envResolved = resolved.resolve(in: env)
+        XCTAssertEqual(Double(envResolved.red), dhc.red, accuracy: 0.01)
+        XCTAssertEqual(Double(envResolved.green), dhc.green, accuracy: 0.01)
+        XCTAssertEqual(Double(envResolved.blue), dhc.blue, accuracy: 0.01)
     }
 
     #if canImport(AppKit) && !targetEnvironment(macCatalyst)

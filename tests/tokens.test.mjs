@@ -77,8 +77,32 @@ test('design-lint preset wires button and dialogFooter rules', () => {
   assert.equal(preset.regions['@/ui/dialog#DialogFooter'].max, 1)
 })
 
+test('every package.json export target exists on disk', () => {
+  const pkg = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8'))
+  for (const [subpath, target] of Object.entries(pkg.exports)) {
+    const paths = typeof target === 'string' ? [target] : Object.values(target)
+    for (const rel of paths) {
+      assert.ok(existsSync(resolve(ROOT, rel)), `Missing export target ${rel} for ${subpath}`)
+    }
+  }
+})
+
 test('public repository keeps docs and sources clean of em dashes and secret refs', () => {
-  for (const rel of ['README.md', 'DESIGN.md', 'specimen/index.html']) {
+  const files = [
+    'README.md',
+    'DESIGN.md',
+    'LICENSE',
+    'specimen/index.html',
+    'web/index.mjs',
+    'web/index.d.ts',
+    'web/components.css',
+    'web/design-lint.preset.mjs',
+    'web/design-lint.preset.d.ts',
+    'Sources/Shelfwake/ShelfwakeMetrics.swift',
+    'Sources/Shelfwake/ShelfwakeModifiers.swift',
+    'Tests/ShelfwakeTests/ShelfwakeTests.swift',
+  ]
+  for (const rel of files) {
     const content = readFileSync(resolve(ROOT, rel), 'utf8')
     assert.ok(!content.includes('\u2014'), `${rel} must not contain em dashes`)
     assert.ok(!content.includes('op://'), `${rel} must not contain secret vault paths`)

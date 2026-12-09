@@ -1,6 +1,6 @@
 # Shelfwake Design System
 
-Portable coastal design system for web, React, Tauri, and SwiftUI (macOS and iOS) apps. All outputs in this repository compile from one W3C DTCG source ([tokens/source.json](tokens/source.json)) and pass WCAG 2.2 AA (4.5:1 text, 3:1 controls) in Light and Dark modes plus AAA High Contrast (7:1 text, 4.5:1 controls) in both increased-contrast variants.
+Portable coastal design system for web, React, Tauri, and SwiftUI (macOS and iOS) apps. All generated color outputs, CSS rules, TypeScript declarations, and Swift dynamic palettes compile from [tokens/source.json](tokens/source.json). Semantic token pairs are verified against WCAG 2.2 AA (4.5:1 text, 3:1 controls) in Light and Dark modes plus AAA High Contrast (7:1 text, 4.5:1 controls) in both increased-contrast variants. Swift layout constants live in `Sources/Shelfwake/ShelfwakeMetrics.swift`.
 
 ## Point of View: Coastal Light, Engineered
 
@@ -19,7 +19,7 @@ Portable coastal design system for web, React, Tauri, and SwiftUI (macOS and iOS
 ## Two Curated Surfaces
 
 1. **`oceanic` (default):** Warm paper light (`#f7f5ed`) with pale sea-glass muted tints (`#e2eeeb`) and deep coastal blue-green dark (`#091518` ground, `#112327` card). Suits editorial sites, journals, portfolios, and calm consumer tools.
-2. **`slate` (`data-surface="slate"` / `.slate`):** Cool blue-grey slate (`#edf1f3` light, `#131b20` dark) paired with agave teal (`#00655e` / `#6cd6cc`). Suits dense workbenches, calendars, tables, and multi-column desktop tools.
+2. **`slate` (`data-surface="slate"` on web, `.slate` via `ShelfwakeSurface.slate` in SwiftUI):** Cool blue-grey slate (`#edf1f3` light, `#131b20` dark) paired with agave teal (`#00655e` / `#6cd6cc`). Suits dense workbenches, calendars, tables, and multi-column desktop tools.
 
 Both surfaces keep identical semantic roles and contrast guarantees across four appearances: `light`, `dark`, `lightHighContrast`, and `darkHighContrast`.
 
@@ -53,12 +53,12 @@ Both surfaces keep identical semantic roles and contrast guarantees across four 
 
 ## Platform Rules (Web and Apple Native)
 
-- **Web & Tauri:** Import `@greglum/shelfwake/css` (or `@greglum/shelfwake/tailwind.css` after `@import "tailwindcss";`). Never hardcode raw hex values in components; consume semantic CSS variables. Pair with `@greglum/design-lint` using `@greglum/shelfwake/design-lint`.
+- **Web & Tauri:** Import `@greglum/shelfwake/shelfwake.css` (and add `@greglum/shelfwake/tailwind.css` after `@import "tailwindcss";` when using Tailwind v4). Never hardcode raw hex values in components; consume semantic CSS variables, and use `--input` for required control outlines (>= 3:1). Pair with `@greglum/design-lint` using `@greglum/shelfwake/design-lint`.
 - **SwiftUI (macOS 15+ / iOS 18+):** Use system bars, tab bars, toolbars, and sheets unchanged (preserving native Liquid Glass on system chrome). Apply `.shelfwakeSurface(.oceanic | .slate)`, `.shelfwakeCard()`, and `.shelfwakeTint()`. Never apply custom glass or blur effects directly onto content cards or list rows.
 - **Accessibility:** Keyboard focus must stay visible (`--ring` with 2px offset), honor `prefers-reduced-motion` and `prefers-contrast: more` (and Apple `accessibilityReduceMotion` / `accessibilityContrast`), keep touch targets >= 44pt on mobile, and separate automated checks from human acceptance.
 
 ## Voice and Copy
 
 - Plain, clear English with short sentences and sentence case on labels and buttons.
-- Never use em dashes in UI copy or documentation.
+- Never use em dashes in UI copy or documentation (the `Shelfwake Title` display typeface keeps `U+2014` in its glyph map).
 - State exact problems and next actions on errors; keep loading, empty, stale, and zero states visually distinct.

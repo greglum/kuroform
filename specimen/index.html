@@ -246,6 +246,9 @@
         render()
       })
 
+      window.matchMedia('(prefers-contrast: more)').addEventListener('change', render)
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render)
+
       render()
     </script>
   </body>
