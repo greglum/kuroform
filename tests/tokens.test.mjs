@@ -68,13 +68,18 @@ test('applyShelfwakeTheme and readShelfwakeTheme manage DOM attributes cleanly',
   assert.throws(() => applyShelfwakeTheme(mockEl, { surface: 'neon' }), RangeError)
 })
 
-test('design-lint preset wires button and dialogFooter rules', () => {
+test('design-lint preset retains action budgets and supplies card and waiver contracts', () => {
   const preset = shelfwakeDesignLintPreset({
     button: '@/ui/button#Button',
     dialogFooter: '@/ui/dialog#DialogFooter',
+    cards: ['@/ui/card#Card'],
+    allowAiIcons: ['@/ui/audit#Sparkles'],
   })
   assert.equal(preset.labels['@/ui/button#Button'].max, 35)
   assert.equal(preset.regions['@/ui/dialog#DialogFooter'].max, 1)
+  assert.deepEqual(preset.cards, ['@/ui/card#Card'])
+  assert.deepEqual(preset.cardClasses, ['sw-card', 'sw-card-elevated', 'rounded-card'])
+  assert.deepEqual(preset.allowAiIcons, ['@/ui/audit#Sparkles'])
 })
 
 test('every package.json export target exists on disk', () => {

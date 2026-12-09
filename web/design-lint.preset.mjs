@@ -1,6 +1,6 @@
 /**
  * Recommended usage preset for @greglum/design-lint.
- * Spread or pass options to createDesignLint({ ...shelfwakeDesignLintPreset({ button: '...' }) }).
+ * Pass the preset to createDesignLint and enable the rules in your linter config.
  */
 export function shelfwakeDesignLintPreset({
   button,
@@ -9,8 +9,13 @@ export function shelfwakeDesignLintPreset({
   primaryVariant = 'primary',
   maxLabelChars = 35,
   maxPrimaryPerRegion = 1,
+  cards,
+  cardClasses = ['sw-card', 'sw-card-elevated', 'rounded-card'],
+  utilityWaiverProp,
+  utilityWaiverClasses,
+  allowAiIcons,
 } = {}) {
-  const config = {}
+  const config = { cards, cardClasses, utilityWaiverProp, utilityWaiverClasses, allowAiIcons }
   if (button) {
     config.labels = { [button]: { max: maxLabelChars } }
     config.actions = {

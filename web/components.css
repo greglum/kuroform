@@ -10,16 +10,22 @@
   letter-spacing: -0.02em;
 }
 
+[data-surface="slate"] {
+  --sw-card-shadow-override: none;
+}
+
+[data-surface="oceanic"] {
+  --sw-card-shadow-override: initial;
+}
+
 .sw-card {
   background: var(--surface);
   color: var(--foreground);
   border: 1px solid var(--border);
   border-radius: var(--sw-radius-lg);
   padding: var(--sw-card-pad);
-  box-shadow: var(--sw-shadow-sm);
-  transition:
-    border-color var(--sw-duration-base) var(--sw-ease-calm),
-    box-shadow var(--sw-duration-base) var(--sw-ease-calm);
+  box-shadow: var(--sw-card-shadow-override, var(--sw-shadow-sm));
+  transition: border-color var(--sw-duration-base) var(--sw-ease-calm);
 }
 
 .sw-card-elevated {
