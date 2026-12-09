@@ -1,0 +1,44 @@
+{
+  "name": "@greglum/shelfwake",
+  "version": "0.1.0",
+  "description": "Portable coastal design system for React and SwiftUI: W3C DTCG tokens, CSS/Tailwind, Swift Package, Shelfwake Title typeface, and WCAG contrast checks.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/greglum/shelfwake.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./web/index.d.ts",
+      "import": "./web/index.mjs"
+    },
+    "./css": "./web/shelfwake.css",
+    "./tailwind.css": "./web/tailwind.css",
+    "./components.css": "./web/components.css",
+    "./font.css": "./web/font.css",
+    "./design-lint": "./web/design-lint.preset.mjs",
+    "./tokens/oceanic/light": "./tokens/dist/oceanic.light.tokens.json",
+    "./tokens/oceanic/dark": "./tokens/dist/oceanic.dark.tokens.json",
+    "./tokens/slate/light": "./tokens/dist/slate.light.tokens.json",
+    "./tokens/slate/dark": "./tokens/dist/slate.dark.tokens.json"
+  },
+  "files": [
+    "DESIGN.md",
+    "LICENSE",
+    "README.md",
+    "font/",
+    "tokens/source.json",
+    "tokens/dist/",
+    "web/"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "./scripts/verify.sh"
+  }
+}

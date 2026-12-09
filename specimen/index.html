@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shelfwake Design System Specimen</title>
+    <link rel="stylesheet" href="../web/shelfwake.css" />
+    <link rel="stylesheet" href="../web/components.css" />
+    <link rel="stylesheet" href="../web/font.css" />
+    <style>
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--sw-font-ui);
+        font-size: var(--sw-font-size-body);
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 4px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 5vw, 44px);
+        line-height: 1.05;
+      }
+      .lead {
+        margin: 8px 0 0;
+        color: var(--muted-foreground);
+        max-width: 56ch;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .seg {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: var(--sw-radius-md);
+        background: var(--panel);
+        border: 1px solid var(--border);
+        gap: 2px;
+      }
+      .seg button {
+        border: none;
+        background: transparent;
+        color: var(--muted-foreground);
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-radius: var(--sw-radius-sm);
+        cursor: pointer;
+      }
+      .seg button[aria-pressed='true'] {
+        background: var(--surface);
+        color: var(--foreground);
+        box-shadow: var(--sw-shadow-sm);
+      }
+      .seg button:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .swatch-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--sw-radius-md);
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .swatch-chip {
+        height: 44px;
+        border-radius: var(--sw-radius-sm);
+        border: 1px solid var(--border);
+      }
+      .swatch-meta {
+        font-family: var(--sw-font-mono);
+        font-size: 11.5px;
+        color: var(--muted-foreground);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      label.field-label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <div>
+          <div class="eyebrow">Portable Design System v0.1.0</div>
+          <h1 class="sw-display">Shelfwake</h1>
+          <p class="lead">
+            Coastal surfaces, measured contrast, and unified semantic roles across React, CSS, and SwiftUI.
+          </p>
+        </div>
+        <div class="controls" aria-label="Specimen controls">
+          <div class="seg" role="group" aria-label="Surface">
+            <button type="button" data-key="surface" data-val="oceanic" aria-pressed="true">Oceanic</button>
+            <button type="button" data-key="surface" data-val="slate" aria-pressed="false">Slate</button>
+          </div>
+          <div class="seg" role="group" aria-label="Theme">
+            <button type="button" data-key="theme" data-val="light" aria-pressed="true">Light</button>
+            <button type="button" data-key="theme" data-val="dark" aria-pressed="false">Dark</button>
+          </div>
+          <div class="seg" role="group" aria-label="Density">
+            <button type="button" data-key="density" data-val="comfortable" aria-pressed="true">Comfortable</button>
+            <button type="button" data-key="density" data-val="compact" aria-pressed="false">Compact</button>
+          </div>
+        </div>
+      </header>
+
+      <section aria-labelledby="sec-components">
+        <h2 id="sec-components">Components and Semantic Roles</h2>
+        <div class="grid">
+          <div class="sw-card">
+            <h2>Actions</h2>
+            <p class="lead" style="margin-top: 0; margin-bottom: 12px; font-size: 13px;">
+              One primary action per region; red stays reserved for destructive actions.
+            </p>
+            <div class="row">
+              <button type="button" class="sw-btn sw-btn-primary">Save changes</button>
+              <button type="button" class="sw-btn">Cancel</button>
+              <button type="button" class="sw-btn sw-btn-danger">Delete</button>
+            </div>
+          </div>
+
+          <div class="sw-card sw-card-elevated">
+            <h2>Status and Agent Attribution</h2>
+            <div class="row" style="margin-bottom: 12px;">
+              <span class="sw-badge sw-badge-success">Verified</span>
+              <span class="sw-badge sw-badge-warning sw-num">Carried 2x</span>
+              <span class="sw-badge sw-badge-danger">Failed check</span>
+              <span class="sw-badge sw-badge-ai">Agent draft</span>
+            </div>
+            <label class="field-label">
+              Weekly target
+              <input class="sw-field" type="text" value="Ship public tokens v0.1.0" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-tokens">
+        <h2 id="sec-tokens">Color Roles</h2>
+        <div class="swatch-grid" id="swatches"></div>
+      </section>
+    </main>
+
+    <script type="module">
+      import { applyShelfwakeTheme } from '../web/index.mjs'
+
+      const ROLES = [
+        'background', 'panel', 'surface', 'muted', 'elevated',
+        'foreground', 'muted-foreground', 'border', 'input',
+        'primary', 'primary-hover', 'accent', 'ring',
+        'success', 'warning', 'danger', 'ai',
+      ]
+
+      const state = { surface: 'oceanic', theme: 'light', density: 'comfortable' }
+      const params = new URLSearchParams(location.search)
+      if (params.get('surface') === 'slate') state.surface = 'slate'
+      if (params.get('theme') === 'dark') state.theme = 'dark'
+      if (params.get('density') === 'compact') state.density = 'compact'
+
+      const swatchesEl = document.getElementById('swatches')
+
+      function render() {
+        applyShelfwakeTheme(document.documentElement, state)
+        for (const btn of document.querySelectorAll('.seg button')) {
+          const active = state[btn.dataset.key] === btn.dataset.val
+          btn.setAttribute('aria-pressed', String(active))
+        }
+        const computed = getComputedStyle(document.documentElement)
+        swatchesEl.replaceChildren(
+          ...ROLES.map((role) => {
+            const val = computed.getPropertyValue(`--sw-${role}`).trim()
+            const card = document.createElement('div')
+            card.className = 'swatch-card'
+            const chip = document.createElement('div')
+            chip.className = 'swatch-chip'
+            chip.style.background = `var(--${role})`
+            const name = document.createElement('strong')
+            name.style.fontSize = '12.5px'
+            name.textContent = role
+            const hex = document.createElement('span')
+            hex.className = 'swatch-meta'
+            hex.textContent = val
+            card.append(chip, name, hex)
+            return card
+          }),
+        )
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-key]')
+        if (!btn) return
+        state[btn.dataset.key] = btn.dataset.val
+        render()
+      })
+
+      render()
+    </script>
+  </body>
+</html>

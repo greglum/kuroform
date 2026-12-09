@@ -1,0 +1,152 @@
+/* Opt-in Shelfwake UI primitives. Compose on top of web/shelfwake.css. */
+
+.sw-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-display {
+  font-family: var(--sw-font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.sw-card {
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--sw-radius-lg);
+  padding: var(--sw-card-pad);
+  box-shadow: var(--sw-shadow-sm);
+  transition:
+    border-color var(--sw-duration-base) var(--sw-ease-calm),
+    box-shadow var(--sw-duration-base) var(--sw-ease-calm);
+}
+
+.sw-card-elevated {
+  background: var(--elevated);
+  box-shadow: var(--sw-shadow-md);
+}
+
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sw-space-2);
+  font-family: var(--sw-font-ui);
+  font-size: var(--sw-font-size-body);
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 7px 14px;
+  border-radius: var(--sw-radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    background-color var(--sw-duration-fast) var(--sw-ease-calm),
+    border-color var(--sw-duration-fast) var(--sw-ease-calm),
+    color var(--sw-duration-fast) var(--sw-ease-calm);
+}
+
+.sw-btn:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.sw-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sw-btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.sw-btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.sw-btn-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted-foreground);
+}
+
+.sw-btn-quiet:hover:not(:disabled) {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.sw-btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--danger-foreground);
+}
+
+.sw-btn-pill {
+  border-radius: var(--sw-radius-pill);
+  padding-inline: 18px;
+}
+
+.sw-field {
+  font-family: var(--sw-font-ui);
+  font-size: var(--sw-font-size-body);
+  color: var(--foreground);
+  background: var(--surface);
+  border: 1px solid var(--input);
+  border-radius: var(--sw-radius-md);
+  padding: 6px 10px;
+}
+
+.sw-field::placeholder {
+  color: var(--muted-foreground);
+}
+
+.sw-btn:focus-visible,
+.sw-field:focus-visible,
+dialog.sw-dialog :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.sw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: var(--sw-radius-pill);
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.sw-badge-success { background: var(--success); color: var(--success-foreground); }
+.sw-badge-warning { background: var(--warning); color: var(--warning-foreground); }
+.sw-badge-danger { background: var(--danger); color: var(--danger-foreground); }
+.sw-badge-ai { background: var(--ai); color: var(--ai-foreground); }
+
+dialog.sw-dialog {
+  max-width: min(560px, calc(100vw - 32px));
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--sw-radius-lg);
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: var(--sw-shadow-md);
+}
+
+dialog.sw-dialog::backdrop {
+  background: rgb(6 15 18 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-card,
+  .sw-btn {
+    transition: none;
+  }
+}
