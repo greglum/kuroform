@@ -2,7 +2,15 @@
 
 ## 1. Add the Swift Package
 
-In `Package.swift` or XcodeGen `project.yml`:
+In `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/greglum/kuroform.git", from: "0.2.0")
+]
+```
+
+Or in XcodeGen `project.yml`:
 
 ```yaml
 packages:
@@ -11,7 +19,7 @@ packages:
     from: 0.2.0
 ```
 
-Link product `Kuroform` (or keep `Shelfwake` temporarily during incremental v0.1 migration).
+Link product `Kuroform` (or keep `Shelfwake` temporarily during incremental v0.1 migration; it preserves `ShelfwakeRadius` `.xs`/`.sm`/`.md`/`.lg` and the four-tuple `resolveRGB` overload).
 
 ## 2. Apply Surfaces, Density, and Cards
 
@@ -49,8 +57,9 @@ struct PlannerPanel: View {
 }
 ```
 
-## 3. High-Contrast and Dynamic Resolution
+## 3. High-Contrast, Metrics, and Motion
 
 - Asset Catalog colorsets (`kf_*` and `kf_slate_*`) adapt automatically to Light, Dark, and macOS/iOS Increased Contrast.
 - Use `KuroformPalette.slate.color(\.primary, colorScheme: colorScheme, contrast: contrast)` when rendering custom Canvas or CoreGraphics layers inside SwiftUI.
+- Layout and motion metrics live on `KuroformSpacing` (4pt scale including `space10`), `KuroformBorder`, `KuroformRadius`, `KuroformDensity` (`bodyFontSize`, `cardPadding`, `rowVerticalPadding`, `controlVerticalPadding`, `controlHorizontalPadding`), and `KuroformMotion.calm(reduceMotion:)` / `completionSpring(reduceMotion:)`.
 - `.kuroformCard()` applies a 1pt continuous border (`borderStrong` on elevated `.slate` cards or under `.increased` contrast), `20pt` radius with light-mode shadow on `.oceanic`, and `12pt` radius with zero drop shadows on `.slate` and `.oceanic` Dark.

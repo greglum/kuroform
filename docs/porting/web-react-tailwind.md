@@ -29,6 +29,11 @@ const stopWatching = watchKuroformSystem((media) => {
 })
 ```
 
+Additional helpers exposed from `@greglum/kuroform`:
+- `readKuroformTheme(el?)` reads current `surface`, `theme`, `contrast`, and `density` state from DOM attributes (including legacy `[data-shelfwake-theme]` and `.design-theme-*`).
+- `resolveKuroformAppearance(state, media)` returns `'light' | 'dark' | 'lightHighContrast' | 'darkHighContrast'`.
+- `getKuroformPalette(surface, appearance)` returns a frozen 37-role hex map for Canvas/WebGL/PDF rendering.
+
 ## 3. SSR / FOUC-Free Bootstrap Script
 
 Inject the generated inline script inside `<head>` before first paint:
@@ -40,6 +45,8 @@ const initScript = createKuroformInitScript({
   storageKey: 'my-app-theme',
   defaultSurface: 'slate',
   defaultTheme: 'system',
+  defaultContrast: 'system',
+  defaultDensity: 'comfortable',
 })
 ```
 
@@ -55,11 +62,11 @@ Pre-declare `@layer` order before `@import "tailwindcss";` so Tailwind utilities
 @import "@greglum/kuroform/shadcn.css";
 ```
 
-In `shadcn.css`, `--accent` aliases `--muted` for menu/ghost hover backgrounds while Kuroform's editorial emphasis color remains available on `--kf-accent` / `--chart2`.
+In `shadcn.css`, `--accent` aliases `--muted` for menu/ghost hover backgrounds while Kuroform's editorial emphasis color remains available on `--kf-accent` and `--chart2` (`--chart-2`).
 
 ## 5. Design Lint Budgets
 
-Wire both static JSX and browser rendered checks via `@greglum/kuroform/design-lint`:
+Wire both static JSX (`kuroformDesignLintPreset`) and browser rendered checks (`kuroformRenderedAuditPreset`) via `@greglum/kuroform/design-lint`:
 
 ```js
 import { createDesignLint } from '@greglum/design-lint'
@@ -76,4 +83,4 @@ export default createDesignLint(
 
 ## 6. Migrating from Shelfwake v0.1
 
-To migrate an existing v0.1 app gradually, import `@greglum/kuroform/compat/shelfwake.css` (for `--sw-*` custom properties) alongside `@greglum/kuroform/components.css` (which retains `.sw-*` selectors) while replacing `--sw-*` and `.sw-*` with `--kf-*` and `.kf-*`.
+To migrate an existing v0.1 app gradually, import `@greglum/kuroform/compat/shelfwake.css` (all 23 `--sw-*` custom properties + `[data-contrast]` support) alongside `@greglum/kuroform/components.css` (which retains `.sw-*`, `.sw-num`, and `.sw-display` selectors) while replacing `--sw-*` and `.sw-*` with `--kf-*` and `.kf-*`.

@@ -25,7 +25,7 @@ Kuroform is an enterprise portable coastal design system for Web, React, Tailwin
 - **Color is never the sole cue:** Pair every semantic tint with a visible label, icon, or distinct geometry.
 - **Motion at specific moments:** Short `ease-calm` / `ease-out` transitions (`100ms` to `260ms`) explain user-triggered state changes and drop to `0ms` under `prefers-reduced-motion: reduce` (or Swift `accessibilityReduceMotion`).
 
-## Two Curated Surfaces
+## Two curated surfaces
 
 1. **`oceanic` (default):** Warm paper light (`#f7f5ed`) with pale sea-glass muted tints (`#e2eeeb`) and deep coastal blue-green dark (`#091518` ground, `#112327` card). Suits editorial sites, journals, portfolios, and calm consumer tools.
 2. **`slate` (`data-surface="slate"` on web, `.kuroformSurface(.slate)` in SwiftUI, `Surface::Slate` in Rust):** Cool blue-grey slate (`#edf1f3` light, `#131b20` dark) paired with agave teal (`#00655e` / `#6cd6cc`). Suits dense workbenches, calendars, data tables, and multi-column desktop tools.
@@ -83,14 +83,14 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 - **Web stacks:** [Shelfwake Title](font/README.md) (SIL OFL 1.1, WOFF2 + TTF) for editorial display headings at 32px+ (paired with metric-adjusted `'Shelfwake Title Fallback'`), system UI (`-apple-system`, `SF Pro Text`) for controls, `Inter Variable` / system sans for prose, and `SF Mono` / `Menlo` for code and tabular numbers.
 - **Apple native stacks:** `SF Pro` text styles (Dynamic Type and Bold Text), `SF Pro Rounded` via `.kuroformDisplayText()`, and `.kuroformMonospacedDigits()`.
 - **Spacing & Radii:** 4pt base grid (`0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64`). Type scale ranges from `xs` (`12px`) through `display` (`44px`).
-- **Density (`data-density` / `KuroformDensity`):** `comfortable` (default: `14px` body, `16px` card padding, `5px` table row padding) and `compact` (`13px` body, `12px` card padding, `3px` row padding).
+- **Density (`data-density` / `KuroformDensity`):** `comfortable` (default: `14px` body, `16px` card padding, `5px` table row padding, `7px 14px` control padding) and `compact` (`13px` body, `12px` card padding, `3px` row padding, `5px 10px` control padding).
 
 ## Platform Rules (Web, Apple Native, and Rust)
 
 - **Web, React, Tailwind v4, shadcn/ui:** Import `@greglum/kuroform/css` (`@layer kuroform.tokens, kuroform.base, kuroform.components`). With Tailwind v4, declare `@layer theme, base, kuroform.tokens, kuroform.base, kuroform.components, components, utilities;` before `@import "tailwindcss";`, then import `@greglum/kuroform/tailwind.css` and optionally `@greglum/kuroform/shadcn.css`. Enforce usage budgets with `@greglum/kuroform/design-lint`.
 - **SwiftUI (macOS 15+ / iOS 18+):** Leave native system bars, toolbars, and sheets untouched (preserving automatic Liquid Glass on macOS 26 / iOS 26 when built with Xcode 26). Apply `.kuroformSurface(.oceanic | .slate)`, `.kuroformDensity(.comfortable | .compact)`, `.kuroformCard()`, `.kuroformTint()`, `KuroformButtonStyle`, and `KuroformBadge`, paired with native Dynamic Type text styles and native `TextField`. Never apply custom blur directly onto content cards or list rows.
 - **Rust / GPUI (`kuroform-tokens`):** Consume `#![no_std]` `kuroform_tokens::palette(Surface::Slate, Appearance::Dark)` with zero runtime allocations (`hex: u32` and `srgb: [f32; 3]`).
-- **Accessibility:** Keyboard focus uses `2px` `--ring` with `2px` offset, supports `prefers-reduced-motion`, `prefers-contrast: more` plus explicit `[data-contrast="more" | "normal"]`, `@media (forced-colors: active)`, `>= 44px` coarse-pointer targets, and `320px` reflow.
+- **Accessibility:** Keyboard focus uses `2px` `--ring` with `2px` offset, supports `prefers-reduced-motion`, `prefers-contrast: more` plus explicit `[data-contrast="more" | "normal" | "system"]`, `@media (forced-colors: active)`, `>= 44px` coarse-pointer targets, and `320px` reflow.
 
 ## Voice and Copy
 
