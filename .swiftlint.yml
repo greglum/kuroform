@@ -1,0 +1,41 @@
+excluded:
+  - .build
+  - crates
+
+line_length:
+  warning: 120
+  error: 140
+
+file_length:
+  warning: 400
+  error: 500
+
+type_body_length:
+  warning: 250
+  error: 350
+
+function_body_length:
+  warning: 60
+  error: 100
+
+identifier_name:
+  min_length:
+    warning: 2
+    error: 1
+  excluded:
+    - x
+    - y
+    - r
+    - g
+    - b
+    - c
+    - l
+    - a
+    - s
+
+large_tuple:
+  warning: 3
+  error: 4
+
+trailing_comma:
+  mandatory_comma: false

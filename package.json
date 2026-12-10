@@ -1,30 +1,52 @@
 {
-  "name": "@greglum/shelfwake",
-  "version": "0.1.0",
-  "description": "Portable coastal design system for React and SwiftUI: W3C DTCG tokens, CSS/Tailwind, Swift Package, Shelfwake Title typeface, and WCAG contrast checks.",
+  "name": "@greglum/kuroform",
+  "version": "0.2.0",
+  "description": "Kuroform enterprise portable coastal design system for Web, React, Tailwind v4, shadcn/ui, Tauri, Rust/GPUI, and SwiftUI.",
   "type": "module",
   "license": "MIT",
+  "sideEffects": [
+    "*.css",
+    "*.scss"
+  ],
   "engines": {
     "node": ">=22.13.0"
   },
+  "homepage": "https://github.com/greglum/kuroform#readme",
+  "bugs": {
+    "url": "https://github.com/greglum/kuroform/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/greglum/shelfwake.git"
+    "url": "git+https://github.com/greglum/kuroform.git"
   },
   "exports": {
     ".": {
-      "types": "./web/index.d.ts",
-      "import": "./web/index.mjs"
+      "types": "./web/index.d.mts",
+      "import": "./web/index.mjs",
+      "default": "./web/index.mjs"
     },
-    "./css": "./web/shelfwake.css",
-    "./shelfwake.css": "./web/shelfwake.css",
+    "./tokens": {
+      "types": "./web/tokens.d.mts",
+      "import": "./web/tokens.mjs",
+      "default": "./web/tokens.mjs"
+    },
+    "./css": "./web/kuroform.css",
+    "./kuroform.css": "./web/kuroform.css",
     "./tailwind.css": "./web/tailwind.css",
+    "./shadcn.css": "./web/shadcn.css",
     "./components.css": "./web/components.css",
     "./font.css": "./web/font.css",
+    "./tokens.scss": "./web/tokens.scss",
+    "./compat/shelfwake.css": "./web/compat/shelfwake.css",
+    "./shelfwake.css": "./web/compat/shelfwake.css",
     "./design-lint": {
-      "types": "./web/design-lint.preset.d.ts",
-      "import": "./web/design-lint.preset.mjs"
+      "types": "./web/design-lint.preset.d.mts",
+      "import": "./web/design-lint.preset.mjs",
+      "default": "./web/design-lint.preset.mjs"
     },
+    "./tokens/core": "./tokens/dist/core.tokens.json",
+    "./tokens/resolver": "./tokens/dist/kuroform.resolver.json",
+    "./tokens/manifest": "./tokens/dist/manifest.json",
     "./tokens/oceanic/light": "./tokens/dist/oceanic.light.tokens.json",
     "./tokens/oceanic/dark": "./tokens/dist/oceanic.dark.tokens.json",
     "./tokens/oceanic/light-hc": "./tokens/dist/oceanic.light-hc.tokens.json",
@@ -35,10 +57,17 @@
     "./tokens/slate/dark-hc": "./tokens/dist/slate.dark-hc.tokens.json"
   },
   "files": [
+    "ARCHITECTURE.md",
+    "CHANGELOG.md",
     "DESIGN.md",
     "LICENSE",
     "README.md",
-    "font/",
+    "font/OFL.txt",
+    "font/README.md",
+    "font/character-map.json",
+    "font/shelfwake-title.ttf",
+    "font/shelfwake-title.woff2",
+    "tokens/schema.json",
     "tokens/source.json",
     "tokens/dist/",
     "web/"
@@ -46,7 +75,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test test/*.test.mjs",
     "verify": "./scripts/verify.sh"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
   }
 }

@@ -1,6 +1,7 @@
 {
   "background": {
     "$type": "color",
+    "$description": "Primary canvas background",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -9,10 +10,20 @@
         0.08235294117647059
       ],
       "hex": "#0b1115"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.1733,
+          "c": 0.0125,
+          "h": 237.64
+        }
+      }
     }
   },
   "panel": {
     "$type": "color",
+    "$description": "Sidebars, shelves, and recessed chrome",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -21,10 +32,20 @@
         0.058823529411764705
       ],
       "hex": "#070c0f"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.1501,
+          "c": 0.0107,
+          "h": 233.13
+        }
+      }
     }
   },
   "surface": {
     "$type": "color",
+    "$description": "Cards, inputs, dialogs, and list containers",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -33,10 +54,20 @@
         0.1450980392156863
       ],
       "hex": "#151f25"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.2325,
+          "c": 0.0184,
+          "h": 234.95
+        }
+      }
     }
   },
   "muted": {
     "$type": "color",
+    "$description": "Quiet fills, chip surfaces, and subtle hover backgrounds",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -45,10 +76,20 @@
         0.19607843137254902
       ],
       "hex": "#1d2a32"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.2767,
+          "c": 0.0231,
+          "h": 235.72
+        }
+      }
     }
   },
   "elevated": {
     "$type": "color",
+    "$description": "Floating popovers, elevated surfaces, and callouts",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -57,10 +98,20 @@
         0.21568627450980393
       ],
       "hex": "#202e37"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.2926,
+          "c": 0.025,
+          "h": 236.94
+        }
+      }
     }
   },
   "foreground": {
     "$type": "color",
+    "$description": "Primary body copy and headings",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -69,10 +120,20 @@
         0.984313725490196
       ],
       "hex": "#f4f9fb"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.9789,
+          "c": 0.006,
+          "h": 223.46
+        }
+      }
     }
   },
   "muted-foreground": {
     "$type": "color",
+    "$description": "Secondary labels, durations, and metadata",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -81,10 +142,20 @@
         0.8784313725490196
       ],
       "hex": "#c6d7e0"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8691,
+          "c": 0.0222,
+          "h": 230.58
+        }
+      }
     }
   },
   "border": {
     "$type": "color",
+    "$description": "Quiet 1px structural hairlines",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -93,10 +164,42 @@
         0.6392156862745098
       ],
       "hex": "#7e96a3"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.6589,
+          "c": 0.0334,
+          "h": 231.62
+        }
+      }
+    }
+  },
+  "border-strong": {
+    "$type": "color",
+    "$description": "Reinforced structural border for high contrast and active dividers",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.5647058823529412,
+        0.6470588235294118,
+        0.6901960784313725
+      ],
+      "hex": "#90a5b0"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.7093,
+          "c": 0.0285,
+          "h": 230.55
+        }
+      }
     }
   },
   "input": {
     "$type": "color",
+    "$description": "Control and input field borders meeting non-text contrast",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -105,10 +208,20 @@
         0.7372549019607844
       ],
       "hex": "#96aebc"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.7371,
+          "c": 0.0334,
+          "h": 233.49
+        }
+      }
     }
   },
   "primary": {
     "$type": "color",
+    "$description": "Primary actions and active selection state",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -117,10 +230,20 @@
         0.8862745098039215
       ],
       "hex": "#96eae2"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8812,
+          "c": 0.0826,
+          "h": 188.14
+        }
+      }
     }
   },
   "primary-hover": {
     "$type": "color",
+    "$description": "Hover state for primary interactive fills",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -129,10 +252,20 @@
         0.9372549019607843
       ],
       "hex": "#bff5ef"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.9315,
+          "c": 0.0554,
+          "h": 187.85
+        }
+      }
     }
   },
   "primary-foreground": {
     "$type": "color",
+    "$description": "Text and icons on primary fills",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -141,10 +274,42 @@
         0.06666666666666667
       ],
       "hex": "#051211"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.1692,
+          "c": 0.0197,
+          "h": 189.41
+        }
+      }
+    }
+  },
+  "primary-subtle": {
+    "$type": "color",
+    "$description": "Tinted surface supporting primary ink and foreground copy",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.13333333333333333,
+        0.2,
+        0.2196078431372549
+      ],
+      "hex": "#223338"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.3084,
+          "c": 0.024,
+          "h": 217.98
+        }
+      }
     }
   },
   "accent": {
     "$type": "color",
+    "$description": "Secondary emphasis, links, calendar blocks, and informational graphics",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -153,10 +318,42 @@
         1
       ],
       "hex": "#b5dfff"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8844,
+          "c": 0.0624,
+          "h": 241.24
+        }
+      }
+    }
+  },
+  "accent-hover": {
+    "$type": "color",
+    "$description": "Hover state for accent interactive fills",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7450980392156863,
+        0.8901960784313725,
+        1
+      ],
+      "hex": "#bee3ff"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8984,
+          "c": 0.0548,
+          "h": 240.89
+        }
+      }
     }
   },
   "accent-foreground": {
     "$type": "color",
+    "$description": "Text and icons on accent fills",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -165,10 +362,42 @@
         0.09803921568627451
       ],
       "hex": "#051019"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.1671,
+          "c": 0.0257,
+          "h": 242.74
+        }
+      }
+    }
+  },
+  "accent-subtle": {
+    "$type": "color",
+    "$description": "Tinted surface for informational banners and callouts",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1450980392156863,
+        0.19607843137254902,
+        0.23137254901960785
+      ],
+      "hex": "#25323b"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.3092,
+          "c": 0.0239,
+          "h": 238.76
+        }
+      }
     }
   },
   "ring": {
     "$type": "color",
+    "$description": "Keyboard focus indicator outline",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -177,10 +406,20 @@
         0.9254901960784314
       ],
       "hex": "#b2f2ec"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.9166,
+          "c": 0.0647,
+          "h": 188.87
+        }
+      }
     }
   },
   "success": {
     "$type": "color",
+    "$description": "Verified pass states and positive completion cues",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -189,10 +428,20 @@
         0.7254901960784313
       ],
       "hex": "#a4edb9"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8843,
+          "c": 0.1022,
+          "h": 152.98
+        }
+      }
     }
   },
   "success-foreground": {
     "$type": "color",
+    "$description": "Text and icons on solid success fills",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -201,10 +450,42 @@
         0.043137254901960784
       ],
       "hex": "#05120b"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.1667,
+          "c": 0.0248,
+          "h": 160.29
+        }
+      }
+    }
+  },
+  "success-subtle": {
+    "$type": "color",
+    "$description": "Tinted surface for success callouts and subtle badges",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.13725490196078433,
+        0.20392156862745098,
+        0.20392156862745098
+      ],
+      "hex": "#233434"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.3102,
+          "c": 0.0222,
+          "h": 196.06
+        }
+      }
     }
   },
   "warning": {
     "$type": "color",
+    "$description": "Caution states, carry counts, and schedule overruns",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -213,10 +494,20 @@
         0.45098039215686275
       ],
       "hex": "#ffd573"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8896,
+          "c": 0.1258,
+          "h": 86.54
+        }
+      }
     }
   },
   "warning-foreground": {
     "$type": "color",
+    "$description": "Text and icons on solid warning fills",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -225,10 +516,42 @@
         0
       ],
       "hex": "#120c00"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.1579,
+          "c": 0.0323,
+          "h": 90.66
+        }
+      }
+    }
+  },
+  "warning-subtle": {
+    "$type": "color",
+    "$description": "Tinted surface for warning callouts and subtle badges",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.17254901960784313,
+        0.19215686274509805,
+        0.17647058823529413
+      ],
+      "hex": "#2c312d"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.3068,
+          "c": 0.0099,
+          "h": 151.51
+        }
+      }
     }
   },
   "danger": {
     "$type": "color",
+    "$description": "Destructive actions, errors, and live recording indicators",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -237,10 +560,42 @@
         0.7803921568627451
       ],
       "hex": "#ffc7c7"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8793,
+          "c": 0.0641,
+          "h": 18.45
+        }
+      }
+    }
+  },
+  "danger-hover": {
+    "$type": "color",
+    "$description": "Hover state for destructive buttons",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        0.807843137254902,
+        0.807843137254902
+      ],
+      "hex": "#ffcece"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8939,
+          "c": 0.0556,
+          "h": 18.24
+        }
+      }
     }
   },
   "danger-foreground": {
     "$type": "color",
+    "$description": "Text and icons on solid danger fills",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -249,10 +604,42 @@
         0.01568627450980392
       ],
       "hex": "#1c0404"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.1562,
+          "c": 0.0453,
+          "h": 23.98
+        }
+      }
+    }
+  },
+  "danger-subtle": {
+    "$type": "color",
+    "$description": "Tinted surface for error alerts and subtle badges",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.17254901960784313,
+        0.18823529411764706,
+        0.20784313725490197
+      ],
+      "hex": "#2c3035"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.3073,
+          "c": 0.0106,
+          "h": 253.99
+        }
+      }
     }
   },
   "ai": {
     "$type": "color",
+    "$description": "Audit cues strictly reserved for machine-authored mutations",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -261,10 +648,20 @@
         1
       ],
       "hex": "#dfd4ff"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8924,
+          "c": 0.0595,
+          "h": 296.89
+        }
+      }
     }
   },
   "ai-foreground": {
     "$type": "color",
+    "$description": "Text and icons on solid AI audit fills",
     "$value": {
       "colorSpace": "srgb",
       "components": [
@@ -273,6 +670,147 @@
         0.12941176470588237
       ],
       "hex": "#0d0621"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.1538,
+          "c": 0.0553,
+          "h": 291.18
+        }
+      }
+    }
+  },
+  "ai-subtle": {
+    "$type": "color",
+    "$description": "Tinted surface for agent attribution callouts and badges",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1607843137254902,
+        0.19215686274509805,
+        0.23137254901960785
+      ],
+      "hex": "#29313b"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.3099,
+          "c": 0.0212,
+          "h": 254.14
+        }
+      }
+    }
+  },
+  "chart1": {
+    "$type": "color",
+    "$description": "Primary series in coastal visualizations",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.5882352941176471,
+        0.9176470588235294,
+        0.8862745098039215
+      ],
+      "hex": "#96eae2"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8812,
+          "c": 0.0826,
+          "h": 188.14
+        }
+      }
+    }
+  },
+  "chart2": {
+    "$type": "color",
+    "$description": "Secondary series in coastal visualizations",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7098039215686275,
+        0.8745098039215686,
+        1
+      ],
+      "hex": "#b5dfff"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8844,
+          "c": 0.0624,
+          "h": 241.24
+        }
+      }
+    }
+  },
+  "chart3": {
+    "$type": "color",
+    "$description": "Caution or threshold series in visualizations",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        0.8352941176470589,
+        0.45098039215686275
+      ],
+      "hex": "#ffd573"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8896,
+          "c": 0.1258,
+          "h": 86.54
+        }
+      }
+    }
+  },
+  "chart4": {
+    "$type": "color",
+    "$description": "Agent-attributed series in visualizations",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8745098039215686,
+        0.8313725490196079,
+        1
+      ],
+      "hex": "#dfd4ff"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8924,
+          "c": 0.0595,
+          "h": 296.89
+        }
+      }
+    }
+  },
+  "chart5": {
+    "$type": "color",
+    "$description": "Warm contrast series for categorical charts",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9411764705882353,
+        0.7450980392156863,
+        0.5254901960784314
+      ],
+      "hex": "#f0be86"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8336,
+          "c": 0.0922,
+          "h": 69.19
+        }
+      }
     }
   }
 }

@@ -1,0 +1,126 @@
+{
+  "name": "Kuroform Design Tokens Resolver",
+  "version": "2025.10",
+  "description": "Resolves Kuroform surface, color scheme, and contrast combinations into concrete DTCG tokens.",
+  "sets": {
+    "core": {
+      "sources": [
+        {
+          "$ref": "./core.tokens.json"
+        }
+      ]
+    },
+    "oceanicLight": {
+      "sources": [
+        {
+          "$ref": "./oceanic.light.tokens.json"
+        }
+      ]
+    },
+    "oceanicDark": {
+      "sources": [
+        {
+          "$ref": "./oceanic.dark.tokens.json"
+        }
+      ]
+    },
+    "oceanicLightHc": {
+      "sources": [
+        {
+          "$ref": "./oceanic.light-hc.tokens.json"
+        }
+      ]
+    },
+    "oceanicDarkHc": {
+      "sources": [
+        {
+          "$ref": "./oceanic.dark-hc.tokens.json"
+        }
+      ]
+    },
+    "slateLight": {
+      "sources": [
+        {
+          "$ref": "./slate.light.tokens.json"
+        }
+      ]
+    },
+    "slateDark": {
+      "sources": [
+        {
+          "$ref": "./slate.dark.tokens.json"
+        }
+      ]
+    },
+    "slateLightHc": {
+      "sources": [
+        {
+          "$ref": "./slate.light-hc.tokens.json"
+        }
+      ]
+    },
+    "slateDarkHc": {
+      "sources": [
+        {
+          "$ref": "./slate.dark-hc.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "appearance": {
+      "description": "Explicit surface, color scheme, and contrast combination.",
+      "default": "oceanic-light",
+      "contexts": {
+        "oceanic-light": [
+          {
+            "$ref": "#/sets/oceanicLight"
+          }
+        ],
+        "oceanic-dark": [
+          {
+            "$ref": "#/sets/oceanicDark"
+          }
+        ],
+        "oceanic-light-hc": [
+          {
+            "$ref": "#/sets/oceanicLightHc"
+          }
+        ],
+        "oceanic-dark-hc": [
+          {
+            "$ref": "#/sets/oceanicDarkHc"
+          }
+        ],
+        "slate-light": [
+          {
+            "$ref": "#/sets/slateLight"
+          }
+        ],
+        "slate-dark": [
+          {
+            "$ref": "#/sets/slateDark"
+          }
+        ],
+        "slate-light-hc": [
+          {
+            "$ref": "#/sets/slateLightHc"
+          }
+        ],
+        "slate-dark-hc": [
+          {
+            "$ref": "#/sets/slateDarkHc"
+          }
+        ]
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/core"
+    },
+    {
+      "$ref": "#/modifiers/appearance"
+    }
+  ]
+}

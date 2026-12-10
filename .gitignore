@@ -1,5 +1,13 @@
 .build/
 .swiftpm/
 node_modules/
+target/
+**/target/
+crates/*/Cargo.lock
+__pycache__/
+*.pyc
+.claude/
+**/.claude/
+results.sarif
 .DS_Store
 *.tgz

@@ -5,22 +5,43 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  tokens-and-web:
+  tokens-web-rust:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - run: node scripts/build.mjs --check
-      - run: npm test
+      - run: npm ci --ignore-scripts
+      - run: bash scripts/verify.sh --skip-tools
+      - run: node scripts/verify-pack.mjs
+      - run: cargo test --manifest-path crates/kuroform-tokens/Cargo.toml
+      - run: cargo clippy --manifest-path crates/kuroform-tokens/Cargo.toml --all-targets -- -D warnings
 
   swift:
     runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: swift test
+      - run: |
+          if ! command -v swiftlint >/dev/null 2>&1; then
+            brew install swiftlint
+          fi
+          swiftlint lint --strict --quiet

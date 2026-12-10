@@ -2,12 +2,16 @@
 import PackageDescription
 
 let package = Package(
-    name: "Shelfwake",
+    name: "Kuroform",
     platforms: [
         .macOS(.v15),
-        .iOS(.v18),
+        .iOS(.v18)
     ],
     products: [
+        .library(
+            name: "Kuroform",
+            targets: ["Kuroform"]
+        ),
         .library(
             name: "Shelfwake",
             targets: ["Shelfwake"]
@@ -15,14 +19,18 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Shelfwake",
+            name: "Kuroform",
             resources: [
                 .process("Resources")
             ]
         ),
-        .testTarget(
-            name: "ShelfwakeTests",
-            dependencies: ["Shelfwake"]
+        .target(
+            name: "Shelfwake",
+            dependencies: ["Kuroform"]
         ),
+        .testTarget(
+            name: "KuroformTests",
+            dependencies: ["Kuroform", "Shelfwake"]
+        )
     ]
 )

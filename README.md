@@ -1,110 +1,104 @@
-# Shelfwake
+# Kuroform
 
-Portable coastal design system for React, plain CSS, Tailwind CSS v4, Tauri, and SwiftUI (macOS and iOS). Generated from one W3C DTCG 2025.10 token source with automated WCAG 2.2 AA and High Contrast (7:1) verification.
+Enterprise portable coastal design system for Web, React, Tailwind CSS v4, shadcn/ui, Tauri, Rust/GPUI, and SwiftUI (macOS 15+ and iOS 18+). Generated from one [tokens/source.json](tokens/source.json) manifest with automated WCAG 2.2 AA and High Contrast (AAA 7:1) verification, CSS `@layer` cascade isolation, and headless Chromium DOM checks.
 
-See [DESIGN.md](DESIGN.md) for the portable product and agent contract. To preview [specimen/index.html](specimen/index.html) over local HTTP (required for ES modules), run `python3 -m http.server 4173` in this repo and open `http://127.0.0.1:4173/specimen/`.
+See [DESIGN.md](DESIGN.md) for the portable product contract and [ARCHITECTURE.md](ARCHITECTURE.md) for the compilation model. To inspect [specimen/index.html](specimen/index.html) locally, run `python3 -m http.server 4173` in this repository and open `http://127.0.0.1:4173/specimen/`.
 
-## What Ships in This Repo
+## What Ships
 
-- **Single token source:** `tokens/source.json` -> generates W3C DTCG color tokens (`tokens/dist/*.tokens.json`), CSS custom properties (`web/shelfwake.css`), Tailwind v4 `@theme inline` bridge (`web/tailwind.css`), typed ESM/TS exports (`web/tokens.mjs`), Apple Asset Catalog color sets (`Sources/Shelfwake/Resources/Shelfwake.xcassets`), and Swift 6 dynamic colors (`Sources/Shelfwake/Generated/ShelfwakePalette.swift`). Swift spacing, radii, and motion constants live in `Sources/Shelfwake/ShelfwakeMetrics.swift`.
-- **Two surfaces, four appearances each:** `oceanic` (warm paper + deep coastal blue-green) and `slate` (cool blue-grey workbench), verified for Light, Dark, Light High Contrast, and Dark High Contrast.
-- **Display typeface (`font/`):** `Shelfwake Title` v0.2 (Regular cut, WOFF2 + TTF + editable outlines) under SIL OFL 1.1.
-- **Opt-in UI & lint layers:** Zero-dependency `web/components.css`, `@greglum/design-lint` preset (`@greglum/shelfwake/design-lint`), and thin SwiftUI helpers (`Shelfwake`).
+- **Single validated token source (`tokens/`):** [tokens/source.json](tokens/source.json) validated against [tokens/schema.json](tokens/schema.json) compiles 37 color roles plus spacing, radii, typography, motion, elevation, density, breakpoints, and z-index into:
+  - Complete **W3C DTCG 2025.10** outputs (`tokens/dist/core.tokens.json`, eight surface/mode files, [kuroform.resolver.json](tokens/dist/kuroform.resolver.json), and [manifest.json](tokens/dist/manifest.json) with WCAG + APCA Lc metrics).
+  - **Web Core (`web/`):** Layered CSS (`web/kuroform.css` using `@layer` and `light-dark()`), Tailwind CSS v4 `@theme inline` (`web/tailwind.css`), shadcn/ui variable bridge (`web/shadcn.css`), opt-in CSS primitives (`web/components.css`), SCSS variables (`web/tokens.scss`), typed ESM/TS runtime with FOUC init script (`web/index.mjs` + `web/index.d.mts`), `@greglum/design-lint` source and rendered audit presets (`web/design-lint.preset.mjs`), and deprecated Shelfwake v0.1 CSS/JS compatibility shims (`web/compat/shelfwake.css`).
+  - **Enterprise UI (`Sources/Kuroform/` & `Sources/Shelfwake/`):** 74 Xcode Asset Catalog colorsets (`Kuroform.xcassets`), Swift 6 dynamic palettes (`KuroformPalette`), generated scales/density (`KuroformMetrics`), SwiftUI modifiers (`.kuroformCard()`, `KuroformButtonStyle`, `KuroformBadge`), and the deprecated `Shelfwake` compatibility library target.
+  - **Rust (`crates/kuroform-tokens/`):** Zero-dependency `#![no_std]` and `#![forbid(unsafe_code)]` crate providing O(1) `const fn` palette lookups (`hex: u32`, `rgb: [u8; 3]`, `srgb: [f32; 3]`) for GPUI, Tauri, and CLI tools.
+- **Bundled display typeface (`font/`):** `Shelfwake Title` v0.200 (SIL OFL 1.1) with WOFF2, TTF, editable outlines, reproducible build script, and OpenType table verifier (`scripts/verify-font.py`).
 
-## Quick Start: Web, React, and Tauri
+## Quick Start: Web, React, Tailwind v4, and shadcn/ui
 
-Install directly from GitHub (or local path while developing):
-
-```sh
-pnpm add github:greglum/shelfwake#v0.1.0
-```
-
-Plain CSS / React / Tauri apps:
+See [docs/porting/web-react-tailwind.md](docs/porting/web-react-tailwind.md) for the complete porting guide.
 
 ```ts
-import '@greglum/shelfwake/shelfwake.css'
-import '@greglum/shelfwake/components.css' // optional primitives
-import '@greglum/shelfwake/font.css'       // optional Shelfwake Title display font
-import { applyShelfwakeTheme } from '@greglum/shelfwake'
+import '@greglum/kuroform/css'
+import '@greglum/kuroform/components.css' // optional layered primitives
+import '@greglum/kuroform/font.css'       // optional Shelfwake Title display font
+import { applyKuroformTheme } from '@greglum/kuroform'
 
-applyShelfwakeTheme(document.documentElement, {
+applyKuroformTheme(document.documentElement, {
   surface: 'slate',      // 'oceanic' (default) | 'slate'
   theme: 'system',       // 'light' | 'dark' | 'system'
+  contrast: 'system',    // 'normal' | 'more' | 'system'
   density: 'comfortable' // 'comfortable' | 'compact'
 })
 ```
 
-Tailwind CSS v4 apps (import after `@import "tailwindcss";`):
+Tailwind CSS v4 + shadcn/ui apps (declare `@layer` order before `@import "tailwindcss";` so utilities always override component rules cleanly):
 
 ```css
+@layer theme, base, kuroform.tokens, kuroform.base, kuroform.components, components, utilities;
 @import "tailwindcss";
-@import "@greglum/shelfwake/shelfwake.css";
-@import "@greglum/shelfwake/tailwind.css";
-```
-
-Pair with [`@greglum/design-lint`](https://github.com/greglum/design-lint) in `design-usage.mjs`:
-
-```js
-import { createDesignLint } from '@greglum/design-lint'
-import { shelfwakeDesignLintPreset } from '@greglum/shelfwake/design-lint'
-
-export default createDesignLint(
-  shelfwakeDesignLintPreset({
-    button: '@/ui/button#Button',
-    dialogFooter: '@/ui/dialog#DialogFooter',
-  }),
-)
+@import "@greglum/kuroform/css";
+@import "@greglum/kuroform/tailwind.css";
+@import "@greglum/kuroform/shadcn.css";
 ```
 
 ## Quick Start: SwiftUI (macOS 15+ and iOS 18+)
 
-Add the Swift Package in Xcode (`https://github.com/greglum/shelfwake.git`, from `0.1.0`) or `Package.swift` / XcodeGen:
-
-```yaml
-packages:
-  Shelfwake:
-    url: https://github.com/greglum/shelfwake.git
-    from: 0.1.0
-```
-
-Use dynamic colors and lightweight modifiers while leaving native system navigation bars, toolbars, sheets, and Liquid Glass chrome untouched:
+See [docs/porting/swiftui.md](docs/porting/swiftui.md) for SwiftPM, XcodeGen, and liquid-glass rules. Existing `Shelfwake` v0.1 consumers can import `Kuroform` directly or keep `Shelfwake` temporarily via its deprecated shim.
 
 ```swift
 import SwiftUI
-import Shelfwake
+import Kuroform
 
-struct ExampleCard: View {
+struct CapacityCard: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: ShelfwakeSpacing.xs) {
+        VStack(alignment: .leading, spacing: KuroformSpacing.xs) {
             Text("Weekly capacity")
                 .font(.headline)
-                .shelfwakeDisplayText()
+                .kuroformDisplayText()
             Text("32h scheduled")
-                .shelfwakeMonospacedDigits()
-                .foregroundStyle(Color.shelfwakeSlate.mutedForeground)
+                .kuroformMonospacedDigits()
+                .foregroundStyle(Color.kuroformSlate.mutedForeground)
         }
-        .shelfwakeCard()
-        .shelfwakeTint()
-        .shelfwakeSurface(.slate)
+        .kuroformCard()
+        .kuroformTint()
+        .kuroformSurface(.slate)
     }
 }
 ```
 
-## Build and Verify
+## Quick Start: Rust / GPUI / Tauri
 
-Requires Node.js 22.13+ and Swift 6 (macOS):
+See [docs/porting/rust-gpui-tauri.md](docs/porting/rust-gpui-tauri.md) for GPUI and Tauri integration.
 
-```sh
-./scripts/verify.sh
+```rust
+use kuroform_tokens::{palette, Appearance, Surface};
+
+let theme = palette(Surface::Slate, Appearance::Dark);
+let bg_hex: u32 = theme.background.hex;
+let primary_srgb: [f32; 3] = theme.primary.srgb;
 ```
 
-To regenerate all CSS, JSON, Asset Catalog, and Swift outputs after editing `tokens/source.json`:
+## Migrating from Shelfwake v0.1
+
+1. Update package dependency `@greglum/shelfwake` -> `@greglum/kuroform` (or import `@greglum/kuroform/compat/shelfwake.css` for `--sw-*` variables alongside `@greglum/kuroform/components.css` for `.sw-*` selectors).
+2. Update Swift product imports `Shelfwake` -> `Kuroform` (the `Shelfwake` library target remains available with deprecation renames to guide migration).
+3. Replace `[data-shelfwake-theme]` with `[data-theme]` (both remain supported in `kuroform.css`).
+
+## Verification and Documentation
+
+Run the full multi-stack quality gate:
 
 ```sh
-node scripts/build.mjs
+./scripts/verify.sh --strict
 ```
+
+- [DESIGN.md](DESIGN.md): Visual contract and verified color table.
+- [ARCHITECTURE.md](ARCHITECTURE.md): Codegen pipeline and CSS cascade architecture.
+- [AGENTS.md](AGENTS.md): Repository rules for coding agents.
+- [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md): Contribution workflow and security policy.
+- [CHANGELOG.md](CHANGELOG.md): Release history.
 
 ## License
 
-- Code, tokens, stylesheets, and `DESIGN.md`: [MIT](LICENSE) (Copyright 2026 Greg Lum).
+- Code, tokens, stylesheets, and documentation: [MIT](LICENSE) (Copyright 2026 Greg Lum).
 - `Shelfwake Title` typeface (`font/`): [SIL Open Font License 1.1](font/OFL.txt).

@@ -1,0 +1,45 @@
+/* Deprecated Shelfwake v0.1 CSS compatibility shim. Prefer @greglum/kuroform/css. */
+@import "../kuroform.css";
+
+@layer kuroform.tokens {
+  :root, [data-surface], [data-theme], [data-shelfwake-theme], [data-kuroform-theme], [data-contrast], [data-density], .design-theme-light, .design-theme-dark {
+  --sw-background: var(--background);
+  --sw-panel: var(--panel);
+  --sw-surface: var(--surface);
+  --sw-muted: var(--muted);
+  --sw-elevated: var(--elevated);
+  --sw-foreground: var(--foreground);
+  --sw-muted-foreground: var(--muted-foreground);
+  --sw-border: var(--border);
+  --sw-input: var(--input);
+  --sw-primary: var(--primary);
+  --sw-primary-hover: var(--primary-hover);
+  --sw-primary-foreground: var(--primary-foreground);
+  --sw-accent: var(--accent);
+  --sw-accent-foreground: var(--accent-foreground);
+  --sw-ring: var(--ring);
+  --sw-success: var(--success);
+  --sw-success-foreground: var(--success-foreground);
+  --sw-warning: var(--warning);
+  --sw-warning-foreground: var(--warning-foreground);
+  --sw-danger: var(--danger);
+  --sw-danger-foreground: var(--danger-foreground);
+  --sw-ai: var(--ai);
+  --sw-ai-foreground: var(--ai-foreground);
+  --sw-space-1: var(--kf-space-1); --sw-space-2: var(--kf-space-2); --sw-space-3: var(--kf-space-3);
+  --sw-space-4: var(--kf-space-4); --sw-space-5: var(--kf-space-5); --sw-space-6: var(--kf-space-6);
+  --sw-space-8: var(--kf-space-8); --sw-space-10: var(--kf-space-10); --sw-space-12: var(--kf-space-12);
+  --sw-space-16: var(--kf-space-16);
+  --sw-radius-xs: var(--kf-radius-xs); --sw-radius-sm: var(--kf-radius-sm); --sw-radius-md: var(--kf-radius-md);
+  --sw-radius-lg: var(--kf-radius-lg); --sw-radius-xl: var(--kf-radius-xl);
+  --sw-radius-editorial: var(--kf-radius-editorial); --sw-radius-pill: var(--kf-radius-pill);
+  --sw-duration-instant: var(--kf-duration-instant); --sw-duration-fast: var(--kf-duration-fast);
+  --sw-duration-base: var(--kf-duration-base); --sw-duration-slow: var(--kf-duration-slow);
+  --sw-ease-calm: var(--kf-ease-calm); --sw-ease-out: var(--kf-ease-out);
+  --sw-font-display: var(--kf-font-display); --sw-font-ui: var(--kf-font-ui);
+  --sw-font-prose: var(--kf-font-prose); --sw-font-mono: var(--kf-font-mono);
+  --sw-font-size-body: var(--kf-font-size-body); --sw-row-pad-y: var(--kf-row-pad-y);
+  --sw-card-pad: var(--kf-card-pad);
+  --sw-shadow-sm: var(--kf-shadow-sm); --sw-shadow-md: var(--kf-shadow-md);
+  }
+}
