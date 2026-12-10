@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { homedir } from 'node:os'
 import { extname, join, resolve } from 'node:path'
@@ -51,23 +51,43 @@ export function findChromeBinary() {
   return null
 }
 
+function collectStaticFiles(rootDir, allowDirs) {
+  const files = new Map()
+  const walk = (absDir, relPrefix) => {
+    for (const entry of readdirSync(absDir)) {
+      const abs = join(absDir, entry)
+      const rel = `${relPrefix}/${entry}`
+      const st = statSync(abs)
+      if (st.isDirectory()) {
+        walk(abs, rel)
+      } else if (st.isFile()) {
+        files.set(rel, {
+          contentType: MIME[extname(entry)] || 'application/octet-stream',
+          body: readFileSync(abs),
+        })
+      }
+    }
+  }
+  for (const dir of allowDirs) {
+    const absDir = resolve(rootDir, dir)
+    if (existsSync(absDir)) walk(absDir, `/${dir}`)
+  }
+  return files
+}
+
 export function startStaticServer(rootDir) {
+  const staticFiles = collectStaticFiles(rootDir, ['specimen', 'web', 'font', 'tokens/dist'])
   return new Promise((resolveServer, reject) => {
     const server = createServer((req, res) => {
       const reqPath = (req.url || '/').split('?')[0]
-      const rel = reqPath === '/' ? 'specimen/index.html' : reqPath.replace(/^\/+/, '')
-      const target = resolve(rootDir, rel)
-      if (!target.startsWith(rootDir + '/') && target !== rootDir) {
-        res.writeHead(403).end('Forbidden')
-        return
-      }
-      if (!existsSync(target)) {
+      const key = reqPath === '/' ? '/specimen/index.html' : reqPath
+      const asset = staticFiles.get(key)
+      if (!asset) {
         res.writeHead(404).end('Not found')
         return
       }
-      const ext = extname(target)
-      res.writeHead(200, { 'content-type': MIME[ext] || 'application/octet-stream' })
-      res.end(readFileSync(target))
+      res.writeHead(200, { 'content-type': asset.contentType })
+      res.end(asset.body)
     })
     server.on('error', reject)
     server.listen(0, '127.0.0.1', () => {

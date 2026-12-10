@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
+const localTsc = resolve(ROOT, 'node_modules/.bin/tsc')
+const tscBin = existsSync(localTsc) ? localTsc : 'tsc'
 const scratch = mkdtempSync(resolve(tmpdir(), 'kuroform-pack-smoke-'))
 
 try {
@@ -109,7 +111,7 @@ void primary; void init; void preset; void rendered; void tokens.meta.version;
   for (const mode of ['NodeNext', 'Bundler']) {
     const moduleMode = mode === 'NodeNext' ? 'NodeNext' : 'ESNext'
     execFileSync(
-      'tsc',
+      tscBin,
       [
         '--noEmit',
         '--strict',
@@ -132,7 +134,7 @@ void primary; void init; void preset; void rendered; void tokens.meta.version;
   assert.throws(
     () =>
       execFileSync(
-        'tsc',
+        tscBin,
         ['--noEmit', '--strict', '--target', 'ES2022', '--module', 'NodeNext', '--moduleResolution', 'NodeNext', resolve(consumerDir, 'invalid.ts')],
         { cwd: consumerDir, stdio: 'pipe' },
       ),

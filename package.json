@@ -77,5 +77,8 @@
     "check": "node scripts/build.mjs --check",
     "test": "node --test test/*.test.mjs",
     "verify": "./scripts/verify.sh"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
   }
 }
