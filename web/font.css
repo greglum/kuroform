@@ -1,7 +1,18 @@
 @font-face {
   font-family: 'Shelfwake Title';
-  src: url('../font/shelfwake-title.woff2') format('woff2');
+  src:
+    url('../font/shelfwake-title.woff2') format('woff2'),
+    url('../font/shelfwake-title.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shelfwake Title Fallback';
+  src: local('New York'), local('Georgia'), local('Times New Roman');
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  size-adjust: 102%;
 }

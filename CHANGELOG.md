@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## [0.2.0] - 2026-12-10
+
+### Added
+- Rebranded primary package and native libraries to **Kuroform** (`@greglum/kuroform`, Swift module `Kuroform`, Rust crate `kuroform-tokens`), aligned with the Kuro application suite while keeping **Shelfwake Title** as the bundled editorial display typeface.
+- Added deprecated **Shelfwake v0.1 compatibility layer** (`Shelfwake` Swift target forwarding to `Kuroform`, `web/compat/shelfwake.css`, and deprecated `applyShelfwakeTheme` / `readShelfwakeTheme` / `shelfwakeDesignLintPreset` exports).
+- Expanded `tokens/source.json` from 23 to 37 WCAG-verified color roles per mode (`accentHover`, `dangerHover`, `primarySubtle`, `accentSubtle`, `successSubtle`, `warningSubtle`, `dangerSubtle`, `aiSubtle`, `borderStrong`, `chart1..5`), plus formal `space`, `radius`, `border`, `density`, `typography.scale`, `motion`, `elevation`, `breakpoints`, and `zIndex` tokens.
+- Added JSON Schema ([tokens/schema.json](tokens/schema.json)), complete W3C DTCG 2025.10 core tokens (`core.tokens.json`), DTCG Resolver (`kuroform.resolver.json`), SCSS variables (`web/tokens.scss`), shadcn/ui bridge (`web/shadcn.css`), and WCAG + APCA Lc manifest (`tokens/dist/manifest.json`).
+- Added zero-dependency `#![no_std]` Rust token crate (`crates/kuroform-tokens`) ready for GPUI, Tauri, and CLI tools.
+- Added `createKuroformInitScript` (XSS-safe FOUC prevention), `resolveKuroformAppearance`, `getKuroformPalette`, `watchKuroformSystem`, and `kuroformRenderedAuditPreset`.
+- Added OpenType binary verification (`scripts/verify-font.py` + `font/character-map.json`), headless Chromium CDP verification (`scripts/verify-browser.mjs`), consumer packaging smoke tests (`scripts/verify-pack.mjs`), and negative boundary validation tests (`test/validation.test.mjs`).
+- Added governance docs ([AGENTS.md](AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md)), stack porting guides (`docs/porting/`), and ADRs (`docs/adr/`).
+
+### Fixed
+- Resolved Linux CI case-sensitivity failure by separating lowercase Node `test/` from uppercase SwiftPM `Tests/KuroformTests/`.
+- Replaced unlayered `web/shelfwake.css` (17.8 KB) with layered `@layer` + `light-dark()` `web/kuroform.css` (< 10 KB), fixing nested dark-inside-light cascades and manual high-contrast overrides.
+- Fixed Slate elevated card shadows in both `web/components.css` and `Sources/Kuroform/KuroformModifiers.swift` so Slate cards remain flat with 1px/1pt structural borders.
+- Decomposed monolithic `scripts/build.mjs` into focused modules (`scripts/lib/*` and `scripts/emit-*.mjs`) and auto-synced the color table in [DESIGN.md](DESIGN.md).
+
+## [0.1.0] - 2026-12-08
+
+- Initial Shelfwake portable React and SwiftUI design system release.

@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Shelfwake Design System Specimen</title>
-    <link rel="stylesheet" href="../web/shelfwake.css" />
+    <title>Kuroform Design System Specimen</title>
+    <link rel="stylesheet" href="../web/kuroform.css" />
     <link rel="stylesheet" href="../web/components.css" />
     <link rel="stylesheet" href="../web/font.css" />
     <style>
@@ -12,8 +12,8 @@
         margin: 0;
         background: var(--background);
         color: var(--foreground);
-        font-family: var(--sw-font-ui);
-        font-size: var(--sw-font-size-body);
+        font-family: var(--kf-font-ui);
+        font-size: var(--kf-font-size-body);
         line-height: 1.5;
       }
       .wrap {
@@ -47,7 +47,12 @@
       .lead {
         margin: 8px 0 0;
         color: var(--muted-foreground);
-        max-width: 56ch;
+        max-width: 60ch;
+      }
+      .card-note {
+        margin: 0 0 12px;
+        color: var(--muted-foreground);
+        font-size: 13px;
       }
       .controls {
         display: flex;
@@ -57,7 +62,7 @@
       .seg {
         display: inline-flex;
         padding: 3px;
-        border-radius: var(--sw-radius-md);
+        border-radius: var(--kf-radius-md);
         background: var(--panel);
         border: 1px solid var(--border);
         gap: 2px;
@@ -70,46 +75,31 @@
         font-size: 12.5px;
         font-weight: 500;
         padding: 5px 10px;
-        border-radius: var(--sw-radius-sm);
+        border-radius: var(--kf-radius-sm);
         cursor: pointer;
       }
+      .seg button:hover { color: var(--foreground); }
       .seg button[aria-pressed='true'] {
         background: var(--surface);
         color: var(--foreground);
-        box-shadow: var(--sw-shadow-sm);
+        box-shadow: var(--kf-shadow-sm);
+      }
+      [data-surface="slate"] .seg button[aria-pressed='true'] {
+        box-shadow: none;
       }
       .seg button:focus-visible {
-        outline: 2px solid var(--ring);
-        outline-offset: 2px;
+        outline: var(--kf-focus-width) solid var(--ring);
+        outline-offset: var(--kf-focus-offset);
       }
       .grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 16px;
       }
-      .swatch-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 10px;
-      }
-      .swatch-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--sw-radius-md);
-        padding: 8px;
+      .stack {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-      }
-      .swatch-chip {
-        height: 44px;
-        border-radius: var(--sw-radius-sm);
-        border: 1px solid var(--border);
-      }
-      .swatch-meta {
-        font-family: var(--sw-font-mono);
-        font-size: 11.5px;
-        color: var(--muted-foreground);
+        gap: 12px;
       }
       .row {
         display: flex;
@@ -117,31 +107,71 @@
         gap: 8px;
         align-items: center;
       }
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+        gap: 10px;
+      }
+      .swatch-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--kf-radius-md);
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .swatch-chip {
+        height: 40px;
+        border-radius: var(--kf-radius-sm);
+        border: 1px solid var(--border);
+      }
+      .swatch-title {
+        font-size: 12.5px;
+      }
+      .swatch-meta {
+        font-family: var(--kf-font-mono);
+        font-size: 11.5px;
+        color: var(--muted-foreground);
+      }
+      .nested-box {
+        background: var(--background);
+        color: var(--foreground);
+        border: 1px solid var(--border);
+        border-radius: var(--kf-radius-lg);
+        padding: 16px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      .utility-override-probe {
+        background: var(--accent);
+        color: var(--accent-foreground);
+      }
       h2 {
         margin: 0 0 10px;
         font-size: 16px;
         font-weight: 600;
       }
-      label.field-label {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        font-size: 13px;
-        font-weight: 500;
+      h3 {
+        margin: 0 0 8px;
+        font-size: 14px;
+        font-weight: 600;
       }
     </style>
   </head>
   <body>
-    <main class="wrap">
+    <a class="kf-skip-link" href="#main-content">Skip to main content</a>
+    <div class="wrap">
       <header class="head">
         <div>
-          <div class="eyebrow">Portable Design System v0.1.0</div>
-          <h1 class="sw-display">Shelfwake</h1>
+          <div class="eyebrow">Kuroform Design System v0.2.0</div>
+          <h1 class="kf-display">Kuroform</h1>
           <p class="lead">
-            Coastal surfaces, measured contrast, and unified semantic roles across React, CSS, and SwiftUI.
+            Coastal surfaces, layered CSS tokens, WCAG AA and AAA contrast verification, and unified adapters across Web, SwiftUI, and Rust.
           </p>
         </div>
-        <div class="controls" aria-label="Specimen controls">
+        <div class="controls" role="group" aria-label="Specimen controls">
           <div class="seg" role="group" aria-label="Surface">
             <button type="button" data-key="surface" data-val="oceanic" aria-pressed="true">Oceanic</button>
             <button type="button" data-key="surface" data-val="slate" aria-pressed="false">Slate</button>
@@ -149,6 +179,12 @@
           <div class="seg" role="group" aria-label="Theme">
             <button type="button" data-key="theme" data-val="light" aria-pressed="true">Light</button>
             <button type="button" data-key="theme" data-val="dark" aria-pressed="false">Dark</button>
+            <button type="button" data-key="theme" data-val="system" aria-pressed="false">System</button>
+          </div>
+          <div class="seg" role="group" aria-label="Contrast">
+            <button type="button" data-key="contrast" data-val="normal" aria-pressed="true">Standard</button>
+            <button type="button" data-key="contrast" data-val="more" aria-pressed="false">High</button>
+            <button type="button" data-key="contrast" data-val="system" aria-pressed="false">System</button>
           </div>
           <div class="seg" role="group" aria-label="Density">
             <button type="button" data-key="density" data-val="comfortable" aria-pressed="true">Comfortable</button>
@@ -157,86 +193,181 @@
         </div>
       </header>
 
-      <section aria-labelledby="sec-components">
-        <h2 id="sec-components">Components and Semantic Roles</h2>
-        <div class="grid">
-          <div class="sw-card">
-            <h2>Actions</h2>
-            <p class="lead" style="margin-top: 0; margin-bottom: 12px; font-size: 13px;">
-              One primary action per region; red stays reserved for destructive actions.
-            </p>
-            <div class="row">
-              <button type="button" class="sw-btn sw-btn-primary">Save changes</button>
-              <button type="button" class="sw-btn">Cancel</button>
-              <button type="button" class="sw-btn sw-btn-danger">Delete</button>
+      <main id="main-content" class="stack">
+        <section aria-labelledby="sec-components">
+          <h2 id="sec-components">Actions, Forms, and Semantic Feedback</h2>
+          <div class="grid">
+            <div class="kf-card" id="card-standard">
+              <h3>Actions and Dialog</h3>
+              <p class="card-note">
+                One primary action per region. Danger remains reserved for destructive actions.
+              </p>
+              <div class="row">
+                <button type="button" class="kf-btn kf-btn-primary" id="btn-primary">Save changes</button>
+                <button type="button" class="kf-btn" id="btn-secondary">Cancel</button>
+                <button type="button" class="kf-btn kf-btn-quiet" id="btn-quiet">Skip</button>
+                <button type="button" class="kf-btn kf-btn-danger" id="btn-danger">Delete</button>
+                <button type="button" class="kf-btn" id="btn-open-dialog">Open dialog</button>
+                <button type="button" class="kf-btn utility-override-probe" id="btn-layer-probe">Layered probe</button>
+              </div>
+            </div>
+
+            <div class="kf-card kf-card-elevated" id="card-elevated">
+              <h3>Status Badges and Validation</h3>
+              <div class="row">
+                <span class="kf-badge kf-badge-success" id="badge-success">Verified</span>
+                <span class="kf-badge kf-badge-warning kf-num" id="badge-warning">Carried 2x</span>
+                <span class="kf-badge kf-badge-danger" id="badge-danger">Failed check</span>
+                <span class="kf-badge kf-badge-ai" id="badge-ai">Agent draft</span>
+                <span class="kf-badge kf-badge-solid-primary" id="badge-solid-primary">Active</span>
+              </div>
+              <div class="stack">
+                <label class="kf-label">
+                  Weekly target
+                  <input class="kf-field" id="field-valid" type="text" value="Ship Kuroform tokens v0.2.0" />
+                </label>
+                <div class="stack">
+                  <label class="kf-label">
+                    Contrast budget override
+                    <input class="kf-field" id="field-invalid" type="text" aria-invalid="true" aria-describedby="field-invalid-err" value="Low ratio 2.8:1" />
+                  </label>
+                  <span class="kf-error-text" id="field-invalid-err">Minimum required text contrast is 4.5:1.</span>
+                </div>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div class="sw-card sw-card-elevated">
-            <h2>Status and Agent Attribution</h2>
-            <div class="row" style="margin-bottom: 12px;">
-              <span class="sw-badge sw-badge-success">Verified</span>
-              <span class="sw-badge sw-badge-warning sw-num">Carried 2x</span>
-              <span class="sw-badge sw-badge-danger">Failed check</span>
-              <span class="sw-badge sw-badge-ai">Agent draft</span>
+        <section aria-labelledby="sec-callouts">
+          <h2 id="sec-callouts">Callouts and Dense Workbench Table</h2>
+          <div class="grid">
+            <div class="stack">
+              <div class="kf-callout kf-callout-info" id="callout-info">
+                <strong>Info</strong>
+                <span>Tokens compile deterministically from tokens/source.json.</span>
+              </div>
+              <div class="kf-callout kf-callout-ai" id="callout-ai">
+                <strong>Agent Audit</strong>
+                <span>Violet indicates machine-authored diffs awaiting review.</span>
+              </div>
+              <div class="kf-empty">No archived releases match this filter.</div>
             </div>
-            <label class="field-label">
-              Weekly target
-              <input class="sw-field" type="text" value="Ship public tokens v0.1.0" />
-            </label>
-          </div>
-        </div>
-      </section>
 
-      <section aria-labelledby="sec-tokens">
-        <h2 id="sec-tokens">Color Roles</h2>
-        <div class="swatch-grid" id="swatches"></div>
-      </section>
-    </main>
+            <div class="kf-card table-wrap">
+              <h3>Cross-Stack Targets</h3>
+              <table class="kf-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Stack</th>
+                    <th scope="col">Artifact</th>
+                    <th scope="col">Contrast Gate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Web CSS</td><td>kuroform.css</td><td>WCAG AA / AAA</td></tr>
+                  <tr><td>SwiftUI</td><td>Kuroform.xcassets</td><td>AppKit / UIKit</td></tr>
+                  <tr><td>Rust</td><td>kuroform-tokens</td><td>no_std + Clippy</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="sec-nested">
+          <h2 id="sec-nested">Nested Surface and Theme Isolation</h2>
+          <div class="nested-box" id="nested-slate-dark" data-surface="slate" data-theme="dark">
+            <div class="kf-card kf-card-elevated" id="nested-slate-card">
+              <h3>Nested Slate Dark Card</h3>
+              <p class="card-note">
+                Isolated Slate Dark region inside any outer page surface or luminance theme.
+              </p>
+              <button type="button" class="kf-btn kf-btn-primary" id="nested-primary-btn">Inspect nested slate</button>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="sec-tokens">
+          <h2 id="sec-tokens">Resolved Color Roles</h2>
+          <div class="swatch-grid" id="swatches"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="kf-dialog" id="demo-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Confirm Surface Migration</h2>
+      <p class="card-note">
+        Press Escape or activate Cancel to close. One primary action occupies the footer.
+      </p>
+      <footer class="kf-dialog-footer">
+        <button type="button" class="kf-btn" id="btn-close-dialog">Cancel</button>
+        <button type="button" class="kf-btn kf-btn-primary" id="btn-confirm-dialog">Confirm</button>
+      </footer>
+    </dialog>
 
     <script type="module">
-      import { applyShelfwakeTheme } from '../web/index.mjs'
+      import { applyKuroformTheme } from '../web/index.mjs'
 
       const ROLES = [
         'background', 'panel', 'surface', 'muted', 'elevated',
-        'foreground', 'muted-foreground', 'border', 'input',
-        'primary', 'primary-hover', 'accent', 'ring',
-        'success', 'warning', 'danger', 'ai',
+        'foreground', 'muted-foreground', 'border', 'border-strong', 'input',
+        'primary', 'primary-hover', 'primary-foreground', 'primary-subtle',
+        'accent', 'accent-hover', 'accent-foreground', 'accent-subtle', 'ring',
+        'success', 'success-foreground', 'success-subtle', 'warning', 'warning-foreground', 'warning-subtle',
+        'danger', 'danger-hover', 'danger-foreground', 'danger-subtle',
+        'ai', 'ai-foreground', 'ai-subtle',
+        'chart1', 'chart2', 'chart3', 'chart4', 'chart5',
       ]
 
-      const state = { surface: 'oceanic', theme: 'light', density: 'comfortable' }
+      const state = { surface: 'oceanic', theme: 'light', contrast: 'normal', density: 'comfortable' }
       const params = new URLSearchParams(location.search)
       if (params.get('surface') === 'slate') state.surface = 'slate'
       if (params.get('theme') === 'dark') state.theme = 'dark'
+      if (params.get('theme') === 'system') state.theme = 'system'
+      if (params.get('contrast') === 'more') state.contrast = 'more'
+      if (params.get('contrast') === 'system') state.contrast = 'system'
       if (params.get('density') === 'compact') state.density = 'compact'
 
       const swatchesEl = document.getElementById('swatches')
+      const dialogEl = document.getElementById('demo-dialog')
 
-      function render() {
-        applyShelfwakeTheme(document.documentElement, state)
-        for (const btn of document.querySelectorAll('.seg button')) {
-          const active = state[btn.dataset.key] === btn.dataset.val
-          btn.setAttribute('aria-pressed', String(active))
-        }
-        const computed = getComputedStyle(document.documentElement)
+      function rgbToHex(rgbString) {
+        const match = rgbString.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/)
+        if (!match) return rgbString
+        const parts = [match[1], match[2], match[3]].map((v) => Number(v).toString(16).padStart(2, '0'))
+        return `#${parts.join('')}`
+      }
+
+      function renderSwatches() {
         swatchesEl.replaceChildren(
           ...ROLES.map((role) => {
-            const val = computed.getPropertyValue(`--sw-${role}`).trim()
             const card = document.createElement('div')
             card.className = 'swatch-card'
             const chip = document.createElement('div')
             chip.className = 'swatch-chip'
-            chip.style.background = `var(--${role})`
+            chip.dataset.role = role
+            chip.style.backgroundColor = `var(--${role})`
             const name = document.createElement('strong')
-            name.style.fontSize = '12.5px'
+            name.className = 'swatch-title'
             name.textContent = role
             const hex = document.createElement('span')
             hex.className = 'swatch-meta'
-            hex.textContent = val
             card.append(chip, name, hex)
             return card
           }),
         )
+        for (const chip of swatchesEl.querySelectorAll('.swatch-chip')) {
+          const hexEl = chip.parentElement.querySelector('.swatch-meta')
+          hexEl.textContent = rgbToHex(getComputedStyle(chip).backgroundColor)
+        }
+      }
+
+      function render() {
+        applyKuroformTheme(document.documentElement, state)
+        for (const btn of document.querySelectorAll('.seg button')) {
+          const active = state[btn.dataset.key] === btn.dataset.val
+          btn.setAttribute('aria-pressed', String(active))
+        }
+        renderSwatches()
       }
 
       document.addEventListener('click', (e) => {
@@ -246,8 +377,12 @@
         render()
       })
 
-      window.matchMedia('(prefers-contrast: more)').addEventListener('change', render)
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render)
+      document.getElementById('btn-open-dialog').addEventListener('click', () => dialogEl.showModal())
+      document.getElementById('btn-close-dialog').addEventListener('click', () => dialogEl.close())
+      document.getElementById('btn-confirm-dialog').addEventListener('click', () => dialogEl.close())
+
+      window.matchMedia('(prefers-contrast: more)').addEventListener('change', renderSwatches)
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderSwatches)
 
       render()
     </script>

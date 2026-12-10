@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://greglum.com/schemas/kuroform/tokens.source.schema.json",
+  "title": "Kuroform Token Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "space",
+    "radius",
+    "border",
+    "density",
+    "typography",
+    "motion",
+    "elevation",
+    "breakpoints",
+    "zIndex",
+    "surfaces"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "package", "swiftModule", "rustCrate", "version", "prefix", "displayFont"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "package": { "type": "string", "minLength": 1 },
+        "swiftModule": { "type": "string", "minLength": 1 },
+        "rustCrate": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "prefix": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "displayFont": { "type": "string", "minLength": 1 }
+      }
+    },
+    "space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["0", "1", "2", "3", "4", "5", "6", "8", "10", "12", "16"],
+      "properties": {
+        "0": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "1": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "2": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "3": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "4": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "5": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "6": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "8": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "10": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "12": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "16": { "type": "integer", "minimum": 0, "maximum": 65535 }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["none", "xs", "sm", "md", "lg", "xl", "editorial", "pill"],
+      "properties": {
+        "none": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "xs": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "sm": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "md": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "lg": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "xl": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "editorial": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "pill": { "type": "integer", "minimum": 0, "maximum": 65535 }
+      }
+    },
+    "border": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hairline", "focusWidth", "focusOffset"],
+      "properties": {
+        "hairline": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "focusWidth": { "type": "integer", "minimum": 2, "maximum": 65535 },
+        "focusOffset": { "type": "integer", "minimum": 0, "maximum": 65535 }
+      }
+    },
+    "density": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["comfortable", "compact"],
+      "properties": {
+        "comfortable": { "$ref": "#/$defs/densityMode" },
+        "compact": { "$ref": "#/$defs/densityMode" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display", "ui", "prose", "mono", "weights", "scale"],
+      "properties": {
+        "display": { "type": "string", "minLength": 1 },
+        "ui": { "type": "string", "minLength": 1 },
+        "prose": { "type": "string", "minLength": 1 },
+        "mono": { "type": "string", "minLength": 1 },
+        "weights": {
+          "type": "object",
+          "required": ["regular", "medium", "semibold", "bold"],
+          "additionalProperties": { "type": "integer", "minimum": 100, "maximum": 900 }
+        },
+        "scale": {
+          "type": "object",
+          "required": ["xs", "sm", "base", "md", "lg", "xl", "2xl", "display"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["sizePx", "lineHeight"],
+            "properties": {
+              "sizePx": { "type": "number", "exclusiveMinimum": 0 },
+              "lineHeight": { "type": "number", "exclusiveMinimum": 0 },
+              "letterSpacingEm": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["durationInstantMs", "durationFastMs", "durationBaseMs", "durationSlowMs", "easeCalm", "easeOut"],
+      "properties": {
+        "durationInstantMs": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "durationFastMs": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "durationBaseMs": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "durationSlowMs": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "easeCalm": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number" },
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number" }
+          ],
+          "items": false
+        },
+        "easeOut": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number" },
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number" }
+          ],
+          "items": false
+        }
+      }
+    },
+    "elevation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["light", "dark"],
+      "properties": {
+        "light": { "$ref": "#/$defs/elevationMode" },
+        "dark": { "$ref": "#/$defs/elevationMode" }
+      }
+    },
+    "breakpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sm", "md", "lg", "xl"],
+      "properties": {
+        "sm": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "md": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "lg": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "xl": { "type": "integer", "minimum": 1, "maximum": 65535 }
+      }
+    },
+    "zIndex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base", "sticky", "popover", "modal", "toast"],
+      "properties": {
+        "base": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "sticky": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "popover": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "modal": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "toast": { "type": "integer", "minimum": 0, "maximum": 65535 }
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["oceanic", "slate"],
+      "properties": {
+        "oceanic": { "$ref": "#/$defs/surfaceModes" },
+        "slate": { "$ref": "#/$defs/surfaceModes" }
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "densityMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fontSizeBodyPx", "rowPadYPx", "cardPadPx", "controlPadYPx", "controlPadXPx"],
+      "properties": {
+        "fontSizeBodyPx": { "type": "integer", "minimum": 10, "maximum": 65535 },
+        "rowPadYPx": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "cardPadPx": { "type": "integer", "minimum": 4, "maximum": 65535 },
+        "controlPadYPx": { "type": "integer", "minimum": 2, "maximum": 65535 },
+        "controlPadXPx": { "type": "integer", "minimum": 4, "maximum": 65535 }
+      }
+    },
+    "elevationMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sm", "md", "lg", "scrim"],
+      "properties": {
+        "sm": { "type": "string", "minLength": 1 },
+        "md": { "type": "string", "minLength": 1 },
+        "lg": { "type": "string", "minLength": 1 },
+        "scrim": { "type": "string", "minLength": 1 }
+      }
+    },
+    "surfaceModes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["light", "dark", "lightHighContrast", "darkHighContrast"],
+      "properties": {
+        "light": { "$ref": "#/$defs/palette" },
+        "dark": { "$ref": "#/$defs/palette" },
+        "lightHighContrast": { "$ref": "#/$defs/palette" },
+        "darkHighContrast": { "$ref": "#/$defs/palette" }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "background", "panel", "surface", "muted", "elevated",
+        "foreground", "mutedForeground", "border", "borderStrong", "input",
+        "primary", "primaryHover", "primaryForeground", "primarySubtle",
+        "accent", "accentHover", "accentForeground", "accentSubtle",
+        "ring",
+        "success", "successForeground", "successSubtle",
+        "warning", "warningForeground", "warningSubtle",
+        "danger", "dangerHover", "dangerForeground", "dangerSubtle",
+        "ai", "aiForeground", "aiSubtle",
+        "chart1", "chart2", "chart3", "chart4", "chart5"
+      ],
+      "properties": {
+        "background": { "$ref": "#/$defs/hexColor" },
+        "panel": { "$ref": "#/$defs/hexColor" },
+        "surface": { "$ref": "#/$defs/hexColor" },
+        "muted": { "$ref": "#/$defs/hexColor" },
+        "elevated": { "$ref": "#/$defs/hexColor" },
+        "foreground": { "$ref": "#/$defs/hexColor" },
+        "mutedForeground": { "$ref": "#/$defs/hexColor" },
+        "border": { "$ref": "#/$defs/hexColor" },
+        "borderStrong": { "$ref": "#/$defs/hexColor" },
+        "input": { "$ref": "#/$defs/hexColor" },
+        "primary": { "$ref": "#/$defs/hexColor" },
+        "primaryHover": { "$ref": "#/$defs/hexColor" },
+        "primaryForeground": { "$ref": "#/$defs/hexColor" },
+        "primarySubtle": { "$ref": "#/$defs/hexColor" },
+        "accent": { "$ref": "#/$defs/hexColor" },
+        "accentHover": { "$ref": "#/$defs/hexColor" },
+        "accentForeground": { "$ref": "#/$defs/hexColor" },
+        "accentSubtle": { "$ref": "#/$defs/hexColor" },
+        "ring": { "$ref": "#/$defs/hexColor" },
+        "success": { "$ref": "#/$defs/hexColor" },
+        "successForeground": { "$ref": "#/$defs/hexColor" },
+        "successSubtle": { "$ref": "#/$defs/hexColor" },
+        "warning": { "$ref": "#/$defs/hexColor" },
+        "warningForeground": { "$ref": "#/$defs/hexColor" },
+        "warningSubtle": { "$ref": "#/$defs/hexColor" },
+        "danger": { "$ref": "#/$defs/hexColor" },
+        "dangerHover": { "$ref": "#/$defs/hexColor" },
+        "dangerForeground": { "$ref": "#/$defs/hexColor" },
+        "dangerSubtle": { "$ref": "#/$defs/hexColor" },
+        "ai": { "$ref": "#/$defs/hexColor" },
+        "aiForeground": { "$ref": "#/$defs/hexColor" },
+        "aiSubtle": { "$ref": "#/$defs/hexColor" },
+        "chart1": { "$ref": "#/$defs/hexColor" },
+        "chart2": { "$ref": "#/$defs/hexColor" },
+        "chart3": { "$ref": "#/$defs/hexColor" },
+        "chart4": { "$ref": "#/$defs/hexColor" },
+        "chart5": { "$ref": "#/$defs/hexColor" }
+      }
+    }
+  }
+}
