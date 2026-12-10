@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { homedir } from 'node:os'
 import { extname, join, resolve } from 'node:path'
@@ -54,23 +54,28 @@ export function findChromeBinary() {
 function collectStaticFiles(rootDir, allowDirs) {
   const files = new Map()
   const walk = (absDir, relPrefix) => {
-    for (const entry of readdirSync(absDir)) {
-      const abs = join(absDir, entry)
-      const rel = `${relPrefix}/${entry}`
-      const st = statSync(abs)
-      if (st.isDirectory()) {
+    let entries
+    try {
+      entries = readdirSync(absDir, { withFileTypes: true })
+    } catch (err) {
+      if (err && err.code === 'ENOENT') return
+      throw err
+    }
+    for (const entry of entries) {
+      const abs = join(absDir, entry.name)
+      const rel = `${relPrefix}/${entry.name}`
+      if (entry.isDirectory()) {
         walk(abs, rel)
-      } else if (st.isFile()) {
+      } else if (entry.isFile()) {
         files.set(rel, {
-          contentType: MIME[extname(entry)] || 'application/octet-stream',
+          contentType: MIME[extname(entry.name)] || 'application/octet-stream',
           body: readFileSync(abs),
         })
       }
     }
   }
   for (const dir of allowDirs) {
-    const absDir = resolve(rootDir, dir)
-    if (existsSync(absDir)) walk(absDir, `/${dir}`)
+    walk(resolve(rootDir, dir), `/${dir}`)
   }
   return files
 }
