@@ -11,14 +11,14 @@ kuroform-tokens = { git = "https://github.com/greglum/kuroform.git", tag = "v0.2
 # kuroform-tokens = { path = "../kuroform/crates/kuroform-tokens" }
 ```
 
-`kuroform-tokens` is `#![no_std]`, enforces `#![forbid(unsafe_code)]`, and pulls in zero third-party crates.
+`kuroform-tokens` is `#![no_std]` (Rust 2024 edition, MSRV `1.85`), enforces `#![forbid(unsafe_code)]`, and pulls in zero third-party crates.
 
 ## 2. GPUI Integration
 
-Every `ColorToken` exposes `hex: u32` (`0x00RRGGBB`, matching `gpui::rgb(u32)`), `rgb: [u8; 3]`, `srgb: [f32; 3]`, and `hex_str: &'static str`:
+Every `ColorToken` exposes `hex: u32` (`0x00RRGGBB`, ready for `gpui::rgb(token.hex)`), `rgb: [u8; 3]`, `srgb: [f32; 3]`, and `hex_str: &'static str`. Scales include `space`, `border`, `radius`, `motion`, and `DENSITY_COMFORTABLE` / `DENSITY_COMPACT` (`DensityMetrics`), plus `relative_luminance()` and `contrast_ratio()`:
 
 ```rust
-use kuroform_tokens::{palette, Appearance, Surface, space, radius};
+use kuroform_tokens::{palette, radius, space, Appearance, Surface};
 
 pub struct GpuiTheme {
     pub background: u32,

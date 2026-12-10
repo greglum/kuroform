@@ -2,8 +2,8 @@
 
 ## 1. W3C DTCG 2025.10 and Resolver
 
-Every build emits:
-- [tokens/dist/core.tokens.json](../../tokens/dist/core.tokens.json): `dimension` (`space`, `radius`, `border`, `density`, `breakpoint`), `fontFamily`, `fontWeight`, `typography`, `duration`, `cubicBezier`, `number` (`zIndex`), and `shadow`.
+Every build validates and emits official W3C DTCG 2025.10 documents:
+- [tokens/dist/core.tokens.json](../../tokens/dist/core.tokens.json): `dimension` (`space`, `radius`, `border`, `density`, `breakpoint`), `fontFamily`, `fontWeight`, `typography` (with `px` letter spacing), `duration`, `cubicBezier`, `number` (`zIndex`), `shadow`, and `scrim` (`color`).
 - [tokens/dist/kuroform.resolver.json](../../tokens/dist/kuroform.resolver.json): W3C DTCG 2025.10 Resolver declaring `sets`, the 8-context `appearance` modifier (`oceanic-light` through `slate-dark-hc`), and `resolutionOrder`.
 - Eight color files (`tokens/dist/{oceanic,slate}.{light,dark,light-hc,dark-hc}.tokens.json`) with sRGB components, hex strings, descriptions, and OKLCH extensions.
 
@@ -11,7 +11,7 @@ Tools like Style Dictionary, Terrazzo, Figma Tokens Studio, or custom scripts ca
 
 ## 2. SCSS / Sass Consumers
 
-Import `@greglum/kuroform/tokens.scss` to read `$kf-space-*`, `$kf-radius-*`, `$kf-duration-*`, and the nested `$kf-palettes` map across both surfaces and all four appearances.
+Import `@greglum/kuroform/tokens.scss` to read `$kf-space-*`, `$kf-radius-*`, `$kf-border-*`, `$kf-duration-*`, `$kf-density-*`, `$kf-elevation-*`, and the nested `$kf-palettes` map across both surfaces and all four appearances.
 
 ## 3. Python, Jinja, FastAPI, or Custom Codegen Targets
 

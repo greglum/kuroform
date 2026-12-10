@@ -16,9 +16,10 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 - Resolved Linux CI case-sensitivity failure by separating lowercase Node `test/` from uppercase SwiftPM `Tests/KuroformTests/`.
-- Replaced unlayered `web/shelfwake.css` (17.8 KB) with layered `@layer` + `light-dark()` `web/kuroform.css` (< 10 KB), fixing nested dark-inside-light cascades and manual high-contrast overrides.
-- Fixed Slate elevated card shadows in both `web/components.css` and `Sources/Kuroform/KuroformModifiers.swift` so Slate cards remain flat with 1px/1pt structural borders.
-- Decomposed monolithic `scripts/build.mjs` into focused modules (`scripts/lib/*` and `scripts/emit-*.mjs`) and auto-synced the color table in [DESIGN.md](DESIGN.md).
+- Replaced unlayered `web/shelfwake.css` (17.8 KB) with layered `@layer` + `light-dark()` `web/kuroform.css` (9.8 KiB uncompressed, 2.7 KiB gzipped), fixing 3-level nested surface/contrast/system cascades and preserving full `kuro-fetch` `ShelfwakeCompat` parity (`ShelfwakeRadius`, `.sw-num`, `.sw-display`, and four-tuple `resolveRGB`).
+- Enforced official W3C DTCG 2025.10 Format and Resolver schema compliance (`px` typography letter spacing and 8-context `appearance` resolver), single-source elevation shadows across CSS and DTCG, and `--kf-accent` / `--chart2` isolation in `web/shadcn.css`.
+- Fixed Slate and Oceanic Dark card shadows in `web/components.css` and `Sources/Kuroform/KuroformModifiers.swift` so Slate cards stay flat with 1px/1pt structural borders (`borderStrong` when elevated).
+- Decomposed monolithic `scripts/build.mjs` into focused modules (`scripts/lib/*` and `scripts/emit-*.mjs`), pinned `typescript@5.8.3` in `package-lock.json` for strict CI checks, and auto-synced the color table in [DESIGN.md](DESIGN.md).
 
 ## [0.1.0] - 2026-12-08
 
