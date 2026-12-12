@@ -101,10 +101,11 @@ async function verifyEightModes(cdp) {
         assert.ok(contrastRatio(rgbToHex(res.calloutFg), rgbToHex(res.calloutBg)) >= minText)
         assert.ok(contrastRatio(rgbToHex(res.badgeFg), rgbToHex(res.badgeBg)) >= minText)
         assert.ok(contrastRatio(rgbToHex(res.badgeSolidFg), rgbToHex(res.badgeSolidBg)) >= minText)
+        const FLAT_SHADOW = 'rgba(0, 0, 0, 0) 0px 0px 0px 0px'
         if (surface === 'oceanic' && theme === 'light') {
-          assert.notEqual(res.cardElevShadow, 'none', 'Oceanic light elevated card needs shadow')
+          assert.ok(res.cardElevShadow !== 'none' && res.cardElevShadow !== FLAT_SHADOW, 'Oceanic light elevated card needs shadow')
         } else {
-          assert.equal(res.cardElevShadow, 'none', `${surface}.${theme} card must remain flat`)
+          assert.equal(res.cardElevShadow, FLAT_SHADOW, `${surface}.${theme} card must remain flat`)
         }
         assert.equal(res.cardElevRadius, surface === 'oceanic' ? '20px' : '12px')
         checkedModes++
@@ -181,14 +182,15 @@ async function verifyNestedCascade(cdp, baseUrl) {
     compatLink.remove();
     return out;
   })()`)
+  const FLAT_SHADOW = 'rgba(0, 0, 0, 0) 0px 0px 0px 0px'
   assertHexClose(rgbToHex(nested.slateDarkBg), TOKENS.surfaces.slate.dark.background, 'Nested Slate Dark background')
   assertHexClose(rgbToHex(nested.slateDarkBtnBg), TOKENS.surfaces.slate.dark.primary, 'Nested Slate Dark primary')
-  assert.equal(nested.slateDarkCardShadow, 'none')
+  assert.equal(nested.slateDarkCardShadow, FLAT_SHADOW)
   assertHexClose(rgbToHex(nested.innerOceanicLightBg), TOKENS.surfaces.oceanic.light.background, 'dark > light background')
   assertHexClose(rgbToHex(nested.innerOceanicLightPrimary), TOKENS.surfaces.oceanic.light.primary, 'dark > light primary')
   assertHexClose(rgbToHex(nested.threeLevelHcBg), TOKENS.surfaces.oceanic.lightHighContrast.background, 'slate > oceanic > contrast bg')
   assertHexClose(rgbToHex(nested.threeLevelHcPrimary), TOKENS.surfaces.oceanic.lightHighContrast.primary, 'slate > oceanic > contrast primary')
-  assert.notEqual(nested.nestedOceanicCardShadow, 'none', 'Nested Oceanic card inside Slate must restore shadow')
+  assert.ok(nested.nestedOceanicCardShadow !== 'none' && nested.nestedOceanicCardShadow !== FLAT_SHADOW, 'Nested Oceanic card inside Slate must restore shadow')
   assert.equal(nested.nestedOceanicCardRadius, '20px', 'Nested Oceanic card inside Slate must restore 20px radius')
   assertHexClose(rgbToHex(nested.oceanicToSlateHcBg), TOKENS.surfaces.slate.lightHighContrast.background, 'oceanic > slate+contrast bg')
   assertHexClose(rgbToHex(nested.oceanicToSlateHcPrimary), TOKENS.surfaces.slate.lightHighContrast.primary, 'oceanic > slate+contrast primary')
@@ -219,18 +221,19 @@ async function verifyNestedCascade(cdp, baseUrl) {
       + '<div data-theme="dark"><div data-theme="system"><div id="tsys" class="kf-card">Card</div></div></div>'
       + '<div id="darkCls" class="dark" style="background:var(--background)"><div id="dCard" class="kf-card"></div><div data-theme="light" id="dLight" style="background:var(--background)"><div id="dlCard" class="kf-card"></div></div></div>'
       + '<div data-surface="slate" id="sCard" style="border-radius:var(--kf-card-radius);box-shadow:var(--kf-card-shadow);border:1px solid var(--kf-card-elevated-border)"></div>'
+      + '<div data-surface="slate" id="sRing" style="box-shadow:0 0 0 3px rgb(8, 126, 118), var(--kf-card-shadow)"></div>'
       + '<div data-contrast="more"><div id="hcElev" class="kf-card kf-card-elevated"></div></div>';
     document.body.appendChild(f);
     await new Promise((r) => { f.onload = r; });
     const g = (id) => f.contentWindow.getComputedStyle(f.contentDocument.getElementById(id));
-    const [sCs, cSysCs, tSysCs, dClsCs, dCardCs, dLightCs, dlCardCs, sCardCs, hcElevCs] = ['sprobe', 'csys', 'tsys', 'darkCls', 'dCard', 'dLight', 'dlCard', 'sCard', 'hcElev'].map(g);
+    const [sCs, cSysCs, tSysCs, dClsCs, dCardCs, dLightCs, dlCardCs, sCardCs, sRingCs, hcElevCs] = ['sprobe', 'csys', 'tsys', 'darkCls', 'dCard', 'dLight', 'dlCard', 'sCard', 'sRing', 'hcElev'].map(g);
     const out = {
       shadcnAccentMuted: sCs.backgroundColor, shadcnKfAccent: sCs.color, shadcnChart2: sCs.borderTopColor,
       contrastSystemResetBg: cSysCs.backgroundColor, systemCardShadowInsideDark: tSysCs.boxShadow,
       darkClsBg: dClsCs.backgroundColor, darkClsCardShadow: dCardCs.boxShadow, darkClsCardRadius: dCardCs.borderTopLeftRadius,
       nestedLightInsideDarkBg: dLightCs.backgroundColor, nestedLightInsideDarkCardShadow: dlCardCs.boxShadow,
       slateCardRadius: sCardCs.borderTopLeftRadius, slateCardShadow: sCardCs.boxShadow, slateCardElevBorder: sCardCs.borderTopColor,
-      hcElevBorder: hcElevCs.borderTopColor,
+      slateRingShadow: sRingCs.boxShadow, hcElevBorder: hcElevCs.borderTopColor,
     };
     f.remove();
     return out;
@@ -239,14 +242,15 @@ async function verifyNestedCascade(cdp, baseUrl) {
   assertHexClose(rgbToHex(edgeProbes.shadcnKfAccent), TOKENS.surfaces.oceanic.light.accent, 'shadcn --kf-accent')
   assertHexClose(rgbToHex(edgeProbes.shadcnChart2), TOKENS.surfaces.oceanic.light.chart2, 'shadcn --chart2')
   assertHexClose(rgbToHex(edgeProbes.contrastSystemResetBg), TOKENS.surfaces.oceanic.light.background, 'nested data-contrast=system')
-  assert.notEqual(edgeProbes.systemCardShadowInsideDark, 'none', 'nested data-theme=system in light OS restores shadow')
+  assert.ok(edgeProbes.systemCardShadowInsideDark !== 'none' && edgeProbes.systemCardShadowInsideDark !== FLAT_SHADOW, 'nested data-theme=system in light OS restores shadow')
   assertHexClose(rgbToHex(edgeProbes.darkClsBg), TOKENS.surfaces.oceanic.dark.background, '.dark class background')
-  assert.equal(edgeProbes.darkClsCardShadow, 'none', '.dark class removes oceanic card shadow')
+  assert.equal(edgeProbes.darkClsCardShadow, FLAT_SHADOW, '.dark class flattens oceanic card shadow')
   assert.equal(edgeProbes.darkClsCardRadius, '20px', 'oceanic --kf-card-radius stays 20px')
   assertHexClose(rgbToHex(edgeProbes.nestedLightInsideDarkBg), TOKENS.surfaces.oceanic.light.background, 'nested [data-theme=light] inside .dark')
-  assert.notEqual(edgeProbes.nestedLightInsideDarkCardShadow, 'none', 'nested [data-theme=light] inside .dark restores card shadow')
+  assert.ok(edgeProbes.nestedLightInsideDarkCardShadow !== 'none' && edgeProbes.nestedLightInsideDarkCardShadow !== FLAT_SHADOW, 'nested [data-theme=light] inside .dark restores card shadow')
   assert.equal(edgeProbes.slateCardRadius, '12px', 'slate --kf-card-radius is 12px')
-  assert.equal(edgeProbes.slateCardShadow, 'none', 'slate --kf-card-shadow is none')
+  assert.equal(edgeProbes.slateCardShadow, FLAT_SHADOW, 'slate --kf-card-shadow is transparent zero shadow')
+  assert.ok(edgeProbes.slateRingShadow.includes('rgb(8, 126, 118)'), 'focus ring composes alongside flat --kf-card-shadow')
   assertHexClose(rgbToHex(edgeProbes.slateCardElevBorder), TOKENS.surfaces.slate.light.borderStrong, 'slate --kf-card-elevated-border')
   assertHexClose(rgbToHex(edgeProbes.hcElevBorder), TOKENS.surfaces.oceanic.lightHighContrast.border, 'nested data-contrast=more elevated card border')
 }

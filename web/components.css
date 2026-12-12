@@ -54,7 +54,7 @@
     border: var(--kf-border-hairline) solid var(--border);
     border-radius: var(--kf-card-radius, var(--kf-radius-xl));
     padding: var(--kf-card-pad);
-    box-shadow: var(--kf-card-shadow, none);
+    box-shadow: var(--kf-card-shadow, 0 0 #0000);
     transition: border-color var(--kf-duration-base) var(--kf-ease-calm);
   }
 
@@ -62,7 +62,7 @@
   .sw-card-elevated {
     background: var(--elevated);
     border-color: var(--kf-card-elevated-border, var(--border));
-    box-shadow: var(--kf-card-elevated-shadow, none);
+    box-shadow: var(--kf-card-elevated-shadow, 0 0 #0000);
   }
 
   .kf-panel {

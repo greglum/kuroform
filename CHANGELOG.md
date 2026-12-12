@@ -12,6 +12,7 @@ All notable changes to this project are documented in this file.
 ### Fixed
 - Separated `slate` light (`panel: #e3e9ec`, `muted: #d6dfe4`) and light high-contrast (`panel: #e5ebee`, `muted: #d7e1e6`) fills so hover/chip surfaces remain visually distinct inside Slate sidebars.
 - Calibrated `slate` light semantic inks (`primary`, `accent`, `success`, `warning`, `danger`) so 10% and 15% tinted badges/chips over `muted` clear WCAG AA (`>= 4.5:1`).
+- Emitted `0 0 #0000` instead of `none` for flat `--kf-card-shadow` and `--kf-card-elevated-shadow` so Tailwind v4 comma-separated `box-shadow` focus rings are preserved alongside flat cards.
 - Guarded `watchKuroformSystem` listener registration for constrained test/WebView environments and added legacy `addListener`/`removeListener` fallback for Safari.
 
 ## [0.2.0] - 2026-12-10
