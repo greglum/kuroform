@@ -60,8 +60,8 @@
   "accessibility": {
     "oceanic": {
       "light": {
-        "minTextContrastWcag": 5.43,
-        "minControlContrastWcag": 3.79,
+        "minTextContrastWcag": 5.51,
+        "minControlContrastWcag": 3.71,
         "apcaBodyOnSurface": 100.7,
         "apcaMutedOnSurface": 83,
         "apcaPrimaryButton": -88.1
@@ -74,7 +74,7 @@
         "apcaPrimaryButton": 67.5
       },
       "lightHighContrast": {
-        "minTextContrastWcag": 8.05,
+        "minTextContrastWcag": 7.6,
         "minControlContrastWcag": 5.04,
         "apcaBodyOnSurface": 105,
         "apcaMutedOnSurface": 95.5,
@@ -163,14 +163,20 @@
         "rowPadYPx": 5,
         "cardPadPx": 16,
         "controlPadYPx": 7,
-        "controlPadXPx": 14
+        "controlPadXPx": 14,
+        "controlHeightPx": 36,
+        "tableHeadHeightPx": 40,
+        "tableCellPadYPx": 12
       },
       "compact": {
         "fontSizeBodyPx": 13,
         "rowPadYPx": 3,
         "cardPadPx": 12,
         "controlPadYPx": 5,
-        "controlPadXPx": 10
+        "controlPadXPx": 10,
+        "controlHeightPx": 32,
+        "tableHeadHeightPx": 32,
+        "tableCellPadYPx": 8
       }
     },
     "typography": {
@@ -278,7 +284,7 @@
           "background": "#f7f5ed",
           "panel": "#edeae0",
           "surface": "#fbfdfc",
-          "muted": "#e2eeeb",
+          "muted": "#dcebe7",
           "elevated": "#edf4f1",
           "foreground": "#112923",
           "mutedForeground": "#435e55",
@@ -297,7 +303,7 @@
           "success": "#1c6642",
           "successForeground": "#f8fffc",
           "successSubtle": "#dce8e2",
-          "warning": "#854d00",
+          "warning": "#7f4900",
           "warningForeground": "#fffdf9",
           "warningSubtle": "#eae4d9",
           "danger": "#9f2d28",
@@ -309,7 +315,7 @@
           "aiSubtle": "#e4e2f1",
           "chart1": "#176359",
           "chart2": "#285779",
-          "chart3": "#854d00",
+          "chart3": "#7f4900",
           "chart4": "#563eb0",
           "chart5": "#6c4b23"
         },
@@ -356,7 +362,7 @@
           "background": "#faf8f2",
           "panel": "#ede9de",
           "surface": "#ffffff",
-          "muted": "#e3eeeb",
+          "muted": "#d8e6e2",
           "elevated": "#eff5f3",
           "foreground": "#071713",
           "mutedForeground": "#274139",

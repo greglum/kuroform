@@ -229,7 +229,7 @@
   }
 
   .kf-badge-primary { background: var(--primary-subtle); color: var(--primary); }
-  .kf-badge-accent { background: var(--accent-subtle); color: var(--accent); }
+  .kf-badge-accent { background: var(--accent-subtle); color: var(--kf-accent, var(--accent)); }
   .kf-badge-success { background: var(--success-subtle); color: var(--success); }
   .kf-badge-warning { background: var(--warning-subtle); color: var(--warning); }
   .kf-badge-danger { background: var(--danger-subtle); color: var(--danger); }
@@ -252,7 +252,7 @@
     color: var(--foreground);
   }
 
-  .kf-callout-info { background: var(--accent-subtle); border-color: var(--accent); }
+  .kf-callout-info { background: var(--accent-subtle); border-color: var(--kf-accent, var(--accent)); }
   .kf-callout-success { background: var(--success-subtle); border-color: var(--success); }
   .kf-callout-warning { background: var(--warning-subtle); border-color: var(--warning); }
   .kf-callout-danger { background: var(--danger-subtle); border-color: var(--danger); }
@@ -303,6 +303,13 @@
     box-shadow: var(--kf-shadow-lg);
   }
 
+  .kf-floating {
+    background: var(--elevated);
+    color: var(--foreground);
+    border: var(--kf-border-hairline) solid var(--border-strong);
+    box-shadow: var(--kf-shadow-lg);
+  }
+
   dialog.kf-dialog::backdrop,
   dialog.sw-dialog::backdrop {
     background: var(--kf-scrim);
@@ -328,6 +335,7 @@
   @media (forced-colors: active) {
     .kf-card,
     .kf-card-elevated,
+    .kf-floating,
     .kf-panel,
     .kf-callout,
     .kf-btn,

@@ -56,6 +56,7 @@
   --radius-editorial: var(--kf-radius-editorial);
   --radius-pill: var(--kf-radius-pill);
   --radius-card: var(--kf-card-radius);
+  --radius-tile: var(--kf-tile-radius);
 
   --spacing-kf-0: var(--kf-space-0);
   --spacing-kf-1: var(--kf-space-1);
@@ -69,7 +70,10 @@
   --spacing-kf-12: var(--kf-space-12);
   --spacing-kf-16: var(--kf-space-16);
 
+  --color-kf-accent: var(--kf-accent, var(--accent));
+  --color-scrim: var(--kf-scrim);
   --color-card-elevated-border: var(--kf-card-elevated-border);
+  --color-subtle-control-border: var(--kf-subtle-control-border);
 
   --font-display: var(--kf-font-display);
   --font-sans: var(--kf-font-ui);

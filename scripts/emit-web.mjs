@@ -59,9 +59,23 @@ function buildCoreAliases(aliasedCharts) {
   return '  ' + aliases.map(([alias, role]) => `--${alias}:var(--${role});`).join('')
 }
 
+const DENSITY_FIELDS = [
+  ['fontSizeBodyPx', 'font-size-body'],
+  ['rowPadYPx', 'row-pad-y'],
+  ['cardPadPx', 'card-pad'],
+  ['controlPadYPx', 'control-pad-y'],
+  ['controlPadXPx', 'control-pad-x'],
+  ['controlHeightPx', 'control-height'],
+  ['tableHeadHeightPx', 'table-head-height'],
+  ['tableCellPadYPx', 'table-cell-pad-y'],
+]
+
+function formatDensityVars(entry) {
+  return DENSITY_FIELDS.map(([key, slug]) => `--kf-${slug}:${entry[key]}px;`).join('')
+}
+
 function buildScaleLines(source) {
-  const { space, radius, border, density, typography, motion, breakpoints, zIndex } = source
-  const c = density.comfortable
+  const { space, radius, border, typography, motion, breakpoints, zIndex } = source
   const pairs = [
     ...Object.entries(space).map(([k, v]) => `--kf-space-${k}:${v}px;`),
     ...Object.entries(radius).map(([k, v]) => `--kf-radius-${k}:${v}px;`),
@@ -84,11 +98,6 @@ function buildScaleLines(source) {
     ),
     ...Object.entries(breakpoints).map(([k, v]) => `--kf-breakpoint-${k}:${v}px;`),
     ...Object.entries(zIndex).map(([k, v]) => `--kf-z-${k}:${v};`),
-    `--kf-font-size-body:${c.fontSizeBodyPx}px;`,
-    `--kf-row-pad-y:${c.rowPadYPx}px;`,
-    `--kf-card-pad:${c.cardPadPx}px;`,
-    `--kf-control-pad-y:${c.controlPadYPx}px;`,
-    `--kf-control-pad-x:${c.controlPadXPx}px;`,
   ]
   return '  ' + pairs.join('')
 }
@@ -146,30 +155,26 @@ function buildKuroformCss(source) {
     '@layer kuroform.tokens,kuroform.base,kuroform.components;',
     '@layer kuroform.tokens{',
     ':root{',
-    '  color-scheme:light dark;',
     buildScaleLines(source),
     buildElevationVars(source),
     '}',
-    `${LIGHT_SEL}{color-scheme:light}`,
-    `${DARK_SEL}{color-scheme:dark}`,
-    `${SYSTEM_SEL}{color-scheme:light dark}`,
     `:root,[data-surface="oceanic"]{--_k:initial;--_o: ;}`,
     `[data-surface="slate"]{--_k: ;--_o:initial;}`,
-    `:root,${SYSTEM_SEL}{--_l:initial;--_d: ;}`,
+    `:root,${SYSTEM_SEL}{color-scheme:light dark;--_l:initial;--_d: ;}`,
     `@media (prefers-color-scheme:dark){:root,${SYSTEM_SEL}{--_l: ;--_d:initial;}}`,
-    `${LIGHT_SEL}{--_l:initial;--_d: ;}`,
-    `${DARK_SEL}{--_l: ;--_d:initial;}`,
+    `${LIGHT_SEL}{color-scheme:light;--_l:initial;--_d: ;}`,
+    `${DARK_SEL}{color-scheme:dark;--_l: ;--_d:initial;}`,
     `:root,[data-contrast="normal"],[data-contrast="system"]{--_h: ;--_s:initial;}`,
     `@media (prefers-contrast:more){:root,[data-contrast="system"]{--_h:initial;--_s: ;}[data-contrast="normal"]{--_h: ;--_s:initial;}}`,
     `[data-contrast="more"]{--_h:initial;--_s: ;}`,
-    `[data-density="comfortable"]{--kf-font-size-body:${com.fontSizeBodyPx}px;--kf-row-pad-y:${com.rowPadYPx}px;--kf-card-pad:${com.cardPadPx}px;--kf-control-pad-y:${com.controlPadYPx}px;--kf-control-pad-x:${com.controlPadXPx}px}`,
-    `[data-density="compact"]{--kf-font-size-body:${cmp.fontSizeBodyPx}px;--kf-row-pad-y:${cmp.rowPadYPx}px;--kf-card-pad:${cmp.cardPadPx}px;--kf-control-pad-y:${cmp.controlPadYPx}px;--kf-control-pad-x:${cmp.controlPadXPx}px}`,
+    `:root,[data-density="comfortable"]{${formatDensityVars(com)}}`,
+    `[data-density="compact"]{${formatDensityVars(cmp)}}`,
     ':root,[data-surface],[data-contrast]{',
     formatSurfaceContrastVars(source, uniqueRoles),
     buildCoreAliases(aliasedCharts),
     '}',
     ':root,[data-surface],[data-theme],[data-kuroform-theme],[data-shelfwake-theme],[data-contrast],.dark,.design-theme-light,.design-theme-dark{',
-    '  --kf-card-radius:var(--_k,var(--kf-radius-xl)) var(--_o,var(--kf-radius-lg));--kf-card-shadow:var(--_k,var(--_l,var(--kf-shadow-sm)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);--kf-card-elevated-shadow:var(--_k,var(--_l,var(--kf-shadow-md)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);--kf-card-elevated-border:var(--_k,var(--border)) var(--_o,var(--border-strong));',
+    '  --kf-card-radius:var(--_k,var(--kf-radius-xl)) var(--_o,var(--kf-radius-lg));--kf-tile-radius:var(--_k,var(--kf-radius-lg)) var(--_o,var(--kf-radius-md));--kf-card-shadow:var(--_k,var(--_l,var(--kf-shadow-sm)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);--kf-card-elevated-shadow:var(--_k,var(--_l,var(--kf-shadow-md)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);--kf-card-elevated-border:var(--_k,var(--border)) var(--_o,var(--border-strong));--kf-subtle-control-border:var(--_h,var(--border-strong)) var(--_s,transparent);',
     '}',
     '@media (prefers-reduced-motion:reduce){:root{--kf-duration-instant:0ms;--kf-duration-fast:0ms;--kf-duration-base:0ms;--kf-duration-slow:0ms}}',
     '}',
@@ -205,10 +210,14 @@ function buildTailwindCss(source) {
     '',
     ...radiusLines,
     '  --radius-card: var(--kf-card-radius);',
+    '  --radius-tile: var(--kf-tile-radius);',
     '',
     ...spaceLines,
     '',
+    '  --color-kf-accent: var(--kf-accent, var(--accent));',
+    '  --color-scrim: var(--kf-scrim);',
     '  --color-card-elevated-border: var(--kf-card-elevated-border);',
+    '  --color-subtle-control-border: var(--kf-subtle-control-border);',
     '',
     '  --font-display: var(--kf-font-display);',
     '  --font-sans: var(--kf-font-ui);',

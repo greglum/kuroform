@@ -114,6 +114,9 @@ function validateNonColorTokens(source) {
     ['cardPadPx', 4],
     ['controlPadYPx', 2],
     ['controlPadXPx', 4],
+    ['controlHeightPx', 24],
+    ['tableHeadHeightPx', 20],
+    ['tableCellPadYPx', 2],
   ]
   for (const density of ['comfortable', 'compact']) {
     const entry = source.density?.[density]

@@ -437,6 +437,27 @@
           "value": 14,
           "unit": "px"
         }
+      },
+      "control-height-px": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "table-head-height-px": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "table-cell-pad-y-px": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
       }
     },
     "compact": {
@@ -472,6 +493,27 @@
         "$type": "dimension",
         "$value": {
           "value": 10,
+          "unit": "px"
+        }
+      },
+      "control-height-px": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "table-head-height-px": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "table-cell-pad-y-px": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
           "unit": "px"
         }
       }

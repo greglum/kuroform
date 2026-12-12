@@ -49,11 +49,17 @@ $kf-density-comfortable-row-pad-y-px: 5px;
 $kf-density-comfortable-card-pad-px: 16px;
 $kf-density-comfortable-control-pad-y-px: 7px;
 $kf-density-comfortable-control-pad-x-px: 14px;
+$kf-density-comfortable-control-height-px: 36px;
+$kf-density-comfortable-table-head-height-px: 40px;
+$kf-density-comfortable-table-cell-pad-y-px: 12px;
 $kf-density-compact-font-size-body-px: 13px;
 $kf-density-compact-row-pad-y-px: 3px;
 $kf-density-compact-card-pad-px: 12px;
 $kf-density-compact-control-pad-y-px: 5px;
 $kf-density-compact-control-pad-x-px: 10px;
+$kf-density-compact-control-height-px: 32px;
+$kf-density-compact-table-head-height-px: 32px;
+$kf-density-compact-table-cell-pad-y-px: 8px;
 $kf-elevation-light-sm: 0 1px 2px rgb(17 41 35 / 0.04), 0 2px 8px -2px rgb(17 41 35 / 0.05);
 $kf-elevation-light-md: 0 2px 4px rgb(17 41 35 / 0.05), 0 12px 32px -12px rgb(17 41 35 / 0.14);
 $kf-elevation-light-lg: 0 8px 16px -4px rgb(17 41 35 / 0.08), 0 20px 44px -12px rgb(17 41 35 / 0.16);
@@ -68,7 +74,7 @@ $kf-palettes: (
       'background': #f7f5ed,
       'panel': #edeae0,
       'surface': #fbfdfc,
-      'muted': #e2eeeb,
+      'muted': #dcebe7,
       'elevated': #edf4f1,
       'foreground': #112923,
       'muted-foreground': #435e55,
@@ -87,7 +93,7 @@ $kf-palettes: (
       'success': #1c6642,
       'success-foreground': #f8fffc,
       'success-subtle': #dce8e2,
-      'warning': #854d00,
+      'warning': #7f4900,
       'warning-foreground': #fffdf9,
       'warning-subtle': #eae4d9,
       'danger': #9f2d28,
@@ -99,7 +105,7 @@ $kf-palettes: (
       'ai-subtle': #e4e2f1,
       'chart1': #176359,
       'chart2': #285779,
-      'chart3': #854d00,
+      'chart3': #7f4900,
       'chart4': #563eb0,
       'chart5': #6c4b23,
     ),
@@ -146,7 +152,7 @@ $kf-palettes: (
       'background': #faf8f2,
       'panel': #ede9de,
       'surface': #ffffff,
-      'muted': #e3eeeb,
+      'muted': #d8e6e2,
       'elevated': #eff5f3,
       'foreground': #071713,
       'muted-foreground': #274139,

@@ -8,7 +8,9 @@ Kuroform is an enterprise portable coastal design system for Web, React, Tailwin
 - Use badges and pills only for states that need human action (`carry`, `over`, `error`) or interactive filters. Render durations, counts, timestamps, and shortcut hints as muted text with tabular numerals (`.kf-num` / `.kuroformMonospacedDigits()`).
 - Ban tracked ALL-CAPS eyebrow kickers, decorative arrows glued into button labels, dashboard openers with four equally weighted KPIs, decorative side-border accents (`border-left: 3px`), nested cards (`.kf-card .kf-card`), and card hover-lift transforms.
 - Reserve `ai` violet (`#563eb0` / `#c6b5ff`) strictly for auditing machine-authored mutations, such as MCP edits or Ask approvals. Keep generic assistant chrome neutral.
-- Use at most three active radii per surface: one for controls (`8px` / `4px`), one for cards (`12px` on `slate` workbenches, `20px` on `oceanic` or native cards, `28px` for editorial tiles), and `9999px` for pills. Keep `slate` cards flat with `1px solid var(--border)` (`0` shadow on standard or elevated cards); reserve shadows on `slate` solely for floating popovers and dialogs.
+- Keep geometry disciplined per surface: one control radius (`8px` / `4px`), one tile radius (`--kf-tile-radius`: `8px` on `slate`, `12px` on `oceanic`), one card radius (`12px` on `slate` workbenches, `20px` on `oceanic` or native cards, `28px` for editorial cards), and `9999px` for pills. Keep `slate` cards flat with `1px solid var(--border)` (`0` shadow on standard or elevated cards); reserve shadows on `slate` solely for floating popovers, drawers, and dialogs (`.kf-floating`).
+- Keep workbench navigation sidebars quiet (`~232px` wide, hairline `--border`, `panel` ground, zero active-tab left accent bars) and start primary tables, boards, or timelines promptly above the fold without tall multi-row KPI openers. Give primary identifier columns spare table width, make pinned horizontal grids visibly scrollable, and stack multi-lane boards to one lane on narrow viewports.
+- Use `--kf-subtle-control-border` (`transparent` in normal contrast, `var(--border-strong)` in high contrast) on soft secondary controls so high-contrast boundaries stay sharp without adding visual noise in default mode.
 - Use `danger` or an app-verified WCAG AA contrast pair for live recording indicators. Verify AAA in high-contrast appearances.
 
 ## Point of View: Coastal Light, Engineered
@@ -27,7 +29,7 @@ Kuroform is an enterprise portable coastal design system for Web, React, Tailwin
 
 ## Two curated surfaces
 
-1. **`oceanic` (default):** Warm paper light (`#f7f5ed`) with pale sea-glass muted tints (`#e2eeeb`) and deep coastal blue-green dark (`#091518` ground, `#112327` card). Suits editorial sites, journals, portfolios, and calm consumer tools.
+1. **`oceanic` (default):** Warm paper light (`#f7f5ed`) with pale sea-glass muted tints (`#dcebe7`) and deep coastal blue-green dark (`#091518` ground, `#112327` card). Suits editorial sites, journals, portfolios, and calm consumer tools.
 2. **`slate` (`data-surface="slate"` on web, `.kuroformSurface(.slate)` in SwiftUI, `Surface::Slate` in Rust):** Cool blue-grey slate (`#edf1f3` light, `#131b20` dark) paired with agave teal (`#00655e` / `#6cd6cc`). Suits dense workbenches, calendars, data tables, and multi-column desktop tools.
 
 Both surfaces guarantee identical semantic token names and WCAG AA + AAA contrast guarantees across four appearances: `light`, `dark`, `lightHighContrast`, and `darkHighContrast`.
@@ -41,7 +43,7 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 | `background` | `#f7f5ed` | `#091518` | `#edf1f3` | `#131b20` | Canvas background |
 | `panel` | `#edeae0` | `#060f12` | `#e3e9ec` | `#0e1519` | Sidebars, shelves, chrome |
 | `surface` | `#fbfdfc` | `#112327` | `#ffffff` | `#1c272e` | Cards, inputs, list containers |
-| `muted` | `#e2eeeb` | `#183137` | `#d6dfe4` | `#24323b` | Quiet fills, hover states, chips |
+| `muted` | `#dcebe7` | `#183137` | `#d6dfe4` | `#24323b` | Quiet fills, hover states, chips |
 | `elevated` | `#edf4f1` | `#162a2e` | `#f6f9fa` | `#273640` | Popovers, featured cards |
 | `foreground` | `#112923` | `#eaf5f1` | `#17252b` | `#e5eef2` | Primary text and headings |
 | `mutedForeground` | `#435e55` | `#aac1bc` | `#445a64` | `#a8bac4` | Secondary labels and metadata |
@@ -57,7 +59,7 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 | `ring` | `#1b7167` | `#8dd8ca` | `#087e76` | `#9eece4` | Keyboard focus ring |
 | `success` | `#1c6642` | `#7dd9a8` | `#1a5d36` | `#86dfa7` | Verified pass states |
 | `successForeground` | `#f8fffc` | `#09201b` | `#ffffff` | `#0b1a12` | Text and icons on solid success fills |
-| `warning` | `#854d00` | `#f2c15a` | `#784400` | `#f5c451` | Overruns, carry counts, cautions |
+| `warning` | `#7f4900` | `#f2c15a` | `#784400` | `#f5c451` | Overruns, carry counts, cautions |
 | `warningForeground` | `#fffdf9` | `#1c1300` | `#ffffff` | `#1a1200` | Text and icons on solid warning fills |
 | `danger` | `#9f2d28` | `#ffaaa5` | `#982119` | `#ffb0b0` | Errors, destructive actions, live recording |
 | `dangerHover` | `#8c2823` | `#ffb4b0` | `#7d1912` | `#ffb9b9` | Hover fill for danger controls |
@@ -72,7 +74,7 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 | `aiSubtle` | `#e4e2f1` | `#2a3745` | `#e8e4f4` | `#353c4b` | Tinted surface for AI audit callouts/badges |
 | `chart1` | `#176359` | `#80cebc` | `#005a53` | `#6cd6cc` | Primary visualization series |
 | `chart2` | `#285779` | `#9fc4e0` | `#175183` | `#98cdf5` | Secondary visualization series |
-| `chart3` | `#854d00` | `#f2c15a` | `#784400` | `#f5c451` | Warning visualization series |
+| `chart3` | `#7f4900` | `#f2c15a` | `#784400` | `#f5c451` | Warning visualization series |
 | `chart4` | `#563eb0` | `#c6b5ff` | `#5941b2` | `#cbbaff` | Agent-attributed visualization series |
 | `chart5` | `#6c4b23` | `#dba872` | `#6c4b23` | `#dba872` | Warm coastal contrast series |
 
@@ -83,7 +85,7 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 - **Web stacks:** [Shelfwake Title](font/README.md) (SIL OFL 1.1, WOFF2 + TTF) for editorial display headings at 32px+ (paired with metric-adjusted `'Shelfwake Title Fallback'`), system UI (`-apple-system`, `SF Pro Text`) for controls, `Inter Variable` / system sans for prose, and `SF Mono` / `Menlo` for code and tabular numbers.
 - **Apple native stacks:** `SF Pro` text styles (Dynamic Type and Bold Text), `SF Pro Rounded` via `.kuroformDisplayText()`, and `.kuroformMonospacedDigits()`.
 - **Spacing & Radii:** 4pt base grid (`0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64`). Type scale ranges from `xs` (`12px`) through `display` (`44px`).
-- **Density (`data-density` / `KuroformDensity`):** `comfortable` (default: `14px` body, `16px` card padding, `5px` table row padding, `7px 14px` control padding) and `compact` (`13px` body, `12px` card padding, `3px` row padding, `5px 10px` control padding).
+- **Density (`data-density` / `KuroformDensity`):** `comfortable` (default: `14px` body, `16px` card padding, `5px` table row padding, `7px 14px` control padding, `36px` control height, `40px` table header height, `12px` table cell vertical padding) and `compact` (`13px` body, `12px` card padding, `3px` row padding, `5px 10px` control padding, `32px` control height, `32px` table header height, `8px` table cell vertical padding). Keep coarse-pointer touch targets `>= 44px` on mobile viewports in both densities.
 
 ## Platform Rules (Web, Apple Native, and Rust)
 

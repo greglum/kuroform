@@ -128,6 +128,12 @@ final class KuroformTests: XCTestCase {
         XCTAssertEqual(KuroformDensity.compact.cardPadding, 12)
         XCTAssertEqual(KuroformDensity.comfortable.bodyFontSize, 14)
         XCTAssertEqual(KuroformDensity.compact.bodyFontSize, 13)
+        XCTAssertEqual(KuroformDensity.comfortable.controlHeight, 36)
+        XCTAssertEqual(KuroformDensity.compact.controlHeight, 32)
+        XCTAssertEqual(KuroformDensity.comfortable.tableHeadHeight, 40)
+        XCTAssertEqual(KuroformDensity.compact.tableHeadHeight, 32)
+        XCTAssertEqual(KuroformDensity.comfortable.tableCellVerticalPadding, 12)
+        XCTAssertEqual(KuroformDensity.compact.tableCellVerticalPadding, 8)
         XCTAssertEqual(KuroformSpacing.md, 16)
         XCTAssertEqual(KuroformSpacing.space10, 40)
         XCTAssertEqual(KuroformBorder.hairline, 1)
@@ -197,8 +203,10 @@ final class KuroformTests: XCTestCase {
         XCTAssertEqual(Double(viaProp.green), Double(viaExplicit.green), accuracy: 0.005)
         XCTAssertEqual(Double(viaProp.blue), Double(viaExplicit.blue), accuracy: 0.005)
     }
+}
 
-    #if canImport(AppKit) && !targetEnvironment(macCatalyst)
+#if canImport(AppKit) && !targetEnvironment(macCatalyst)
+final class KuroformMacAppKitTests: XCTestCase {
     private func assertColorsetAvailable(_ name: String) {
         if NSColor(named: NSColor.Name(name), bundle: KuroformPalette.resourceBundle) != nil {
             return
@@ -272,5 +280,5 @@ final class KuroformTests: XCTestCase {
         XCTAssertEqual(srgb.greenComponent, expected.green, accuracy: 0.005)
         XCTAssertEqual(srgb.blueComponent, expected.blue, accuracy: 0.005)
     }
-    #endif
 }
+#endif
