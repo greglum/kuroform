@@ -50,9 +50,9 @@ const initScript = createKuroformInitScript({
 })
 ```
 
-## 4. Tailwind CSS v4 and shadcn/ui
+## 4. Tailwind CSS v4, React Aria, and shadcn/ui
 
-Pre-declare `@layer` order before `@import "tailwindcss";` so Tailwind utilities always beat Kuroform component classes with zero `!important`:
+Pre-declare `@layer` order before `@import "tailwindcss";` so Tailwind Preflight (`base`) loads before `kuroform.tokens` and `kuroform.base` (preserving `.kf-skip-link` and `.kf-sr-only` rules), while Tailwind `utilities` stay highest-priority with zero `!important`:
 
 ```css
 @layer theme, base, kuroform.tokens, kuroform.base, kuroform.components, components, utilities;
@@ -60,9 +60,19 @@ Pre-declare `@layer` order before `@import "tailwindcss";` so Tailwind utilities
 @import "@greglum/kuroform/css";
 @import "@greglum/kuroform/tailwind.css";
 @import "@greglum/kuroform/shadcn.css";
+@import "@greglum/kuroform/font.css";
+
+@custom-variant dark (&:is(.dark *));
 ```
 
-In `shadcn.css`, `--accent` aliases `--muted` for menu/ghost hover backgrounds while Kuroform's editorial emphasis color remains available on `--kf-accent` and `--chart2` (`--chart-2`).
+Key integration points learned from production React + Tailwind + React Aria workbenches:
+
+- **Default `:root` surface is `oceanic`:** When targeting `document.documentElement`, `applyKuroformTheme` and `createKuroformInitScript` omit `data-surface` when `surface === "oceanic"` and set `[data-surface="slate"]` only for `slate`. Do not target `:root` alone with `slate` overrides; match Kuroform's `[data-surface="slate"]` selector or read `readKuroformTheme(el)`.
+- **`.dark` class synchronization:** Kuroform styles `.dark` natively alongside `[data-theme="dark"]` while letting nested `[data-theme="light"]` subtrees opt back into light mode. Pass `syncDarkClass: true` to `applyKuroformTheme` and `createKuroformInitScript` so Tailwind `@custom-variant dark (&:is(.dark *));` and components using `dark:` utilities stay synchronized. Do not place `.dark` and `[data-theme="light"]` on the same element (equal specificity favors `.dark`), and re-call `applyKuroformTheme(root, { syncDarkClass: true })` inside `watchKuroformSystem` so system mode clears `.dark` when OS appearance flips to light. If your app also nests `[data-theme="light"]` subtrees inside `.dark` and needs Tailwind `dark:` utilities to opt out there too, scope the variant as `@custom-variant dark (&:where(.dark, .dark *):not(:where([data-theme="light"], [data-theme="light"] *)));`.
+- **Surface-adaptive card geometry (`--kf-card-*`):** `kuroform.css` exports `--kf-card-radius` (`20px` on `oceanic`, `12px` on `slate`), `--kf-card-shadow` (light-mode soft shadow on `oceanic`, `none` in dark mode and on `slate`), `--kf-card-elevated-shadow`, and `--kf-card-elevated-border` (`--border` on `oceanic`, `--border-strong` on `slate`). `tailwind.css` exposes `rounded-card`, `shadow-card`, `shadow-card-elevated`, and `border-card-elevated-border`. Keep `--radius` from `shadcn.css` (`12px`) for controls or override `--radius` in `@theme inline` if an app distinguishes control radius from `rounded-card`.
+- **`--accent` vs `--kf-accent`:** In `shadcn.css`, `--accent` aliases `--muted` for menu/ghost hover backgrounds, while Kuroform's editorial emphasis color remains available on `--kf-accent`, `--accent-hover`, `--accent-subtle`, and `--chart2` (`--chart-2`).
+- **Z-index layering:** Kuroform defines `--kf-z-base` (`0`), `--kf-z-sticky` (`20`), `--kf-z-popover` (`40`), `--kf-z-modal` (`60`), and `--kf-z-toast` (`80`). Apps with stricter React Aria / lift-backdrop layering can define their own `:root` `--z-*` scale alongside `@layer base` without altering Kuroform's layers.
+- **`watchKuroformSystem` and constrained storage:** `watchKuroformSystem` safely no-ops if `window.matchMedia` is absent (for example, in unit test environments). In sandboxed iframes or shared origins, guard `localStorage` reads and writes against `SecurityError` and use an app-specific key prefix when calling `createKuroformInitScript({ storageKey })`.
 
 ## 5. Design Lint Budgets
 

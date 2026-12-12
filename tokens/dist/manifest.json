@@ -90,8 +90,8 @@
     },
     "slate": {
       "light": {
-        "minTextContrastWcag": 5.57,
-        "minControlContrastWcag": 4.01,
+        "minTextContrastWcag": 5.13,
+        "minControlContrastWcag": 3.64,
         "apcaBodyOnSurface": 102.6,
         "apcaMutedOnSurface": 85.2,
         "apcaPrimaryButton": -88.5
@@ -104,7 +104,7 @@
         "apcaPrimaryButton": 71.2
       },
       "lightHighContrast": {
-        "minTextContrastWcag": 8.19,
+        "minTextContrastWcag": 7.42,
         "minControlContrastWcag": 5.07,
         "apcaBodyOnSurface": 105.1,
         "apcaMutedOnSurface": 94.1,
@@ -436,7 +436,7 @@
           "background": "#edf1f3",
           "panel": "#e3e9ec",
           "surface": "#ffffff",
-          "muted": "#e3e9ec",
+          "muted": "#d6dfe4",
           "elevated": "#f6f9fa",
           "foreground": "#17252b",
           "mutedForeground": "#445a64",
@@ -514,7 +514,7 @@
           "background": "#f2f5f7",
           "panel": "#e5ebee",
           "surface": "#ffffff",
-          "muted": "#e5ebee",
+          "muted": "#d7e1e6",
           "elevated": "#f7fafb",
           "foreground": "#0b151a",
           "mutedForeground": "#2d434d",

@@ -211,29 +211,28 @@ async function verifyNestedCascade(cdp, baseUrl) {
   assert.equal(twBg, 'rgb(12, 34, 56)', 'Pre-declared @layer utilities must override @layer kuroform.components')
 
   const edgeProbes = await cdp.evalExpr(`(async () => {
-    const frame = document.createElement('iframe');
-    frame.srcdoc = '<!doctype html>'
-      + '<link rel="stylesheet" href="' + ${JSON.stringify(`${baseUrl}/web/kuroform.css`)} + '">'
-      + '<link rel="stylesheet" href="' + ${JSON.stringify(`${baseUrl}/web/shadcn.css`)} + '">'
-      + '<link rel="stylesheet" href="' + ${JSON.stringify(`${baseUrl}/web/components.css`)} + '">'
+    const f = document.createElement('iframe');
+    const link = (p) => '<link rel="stylesheet" href="' + ${JSON.stringify(baseUrl)} + p + '">';
+    f.srcdoc = '<!doctype html>' + link('/web/kuroform.css') + link('/web/shadcn.css') + link('/web/components.css')
       + '<div id="sprobe" style="background:var(--accent);color:var(--kf-accent);border-color:var(--chart2)"></div>'
       + '<div data-contrast="more"><div id="csys" data-contrast="system" style="background:var(--background)"></div></div>'
-      + '<div data-theme="dark"><div data-theme="system"><div id="tsys" class="kf-card">Card</div></div></div>';
-    document.body.appendChild(frame);
-    await new Promise((r) => { frame.onload = r; });
-    const cw = frame.contentWindow;
-    const cd = frame.contentDocument;
-    const sCs = cw.getComputedStyle(cd.getElementById('sprobe'));
-    const cSysCs = cw.getComputedStyle(cd.getElementById('csys'));
-    const tSysCs = cw.getComputedStyle(cd.getElementById('tsys'));
+      + '<div data-theme="dark"><div data-theme="system"><div id="tsys" class="kf-card">Card</div></div></div>'
+      + '<div id="darkCls" class="dark" style="background:var(--background)"><div id="dCard" class="kf-card"></div><div data-theme="light" id="dLight" style="background:var(--background)"><div id="dlCard" class="kf-card"></div></div></div>'
+      + '<div data-surface="slate" id="sCard" style="border-radius:var(--kf-card-radius);box-shadow:var(--kf-card-shadow);border:1px solid var(--kf-card-elevated-border)"></div>'
+      + '<div data-contrast="more"><div id="hcElev" class="kf-card kf-card-elevated"></div></div>';
+    document.body.appendChild(f);
+    await new Promise((r) => { f.onload = r; });
+    const g = (id) => f.contentWindow.getComputedStyle(f.contentDocument.getElementById(id));
+    const [sCs, cSysCs, tSysCs, dClsCs, dCardCs, dLightCs, dlCardCs, sCardCs, hcElevCs] = ['sprobe', 'csys', 'tsys', 'darkCls', 'dCard', 'dLight', 'dlCard', 'sCard', 'hcElev'].map(g);
     const out = {
-      shadcnAccentMuted: sCs.backgroundColor,
-      shadcnKfAccent: sCs.color,
-      shadcnChart2: sCs.borderTopColor,
-      contrastSystemResetBg: cSysCs.backgroundColor,
-      systemCardShadowInsideDark: tSysCs.boxShadow,
+      shadcnAccentMuted: sCs.backgroundColor, shadcnKfAccent: sCs.color, shadcnChart2: sCs.borderTopColor,
+      contrastSystemResetBg: cSysCs.backgroundColor, systemCardShadowInsideDark: tSysCs.boxShadow,
+      darkClsBg: dClsCs.backgroundColor, darkClsCardShadow: dCardCs.boxShadow, darkClsCardRadius: dCardCs.borderTopLeftRadius,
+      nestedLightInsideDarkBg: dLightCs.backgroundColor, nestedLightInsideDarkCardShadow: dlCardCs.boxShadow,
+      slateCardRadius: sCardCs.borderTopLeftRadius, slateCardShadow: sCardCs.boxShadow, slateCardElevBorder: sCardCs.borderTopColor,
+      hcElevBorder: hcElevCs.borderTopColor,
     };
-    frame.remove();
+    f.remove();
     return out;
   })()`)
   assertHexClose(rgbToHex(edgeProbes.shadcnAccentMuted), TOKENS.surfaces.oceanic.light.muted, 'shadcn --accent')
@@ -241,6 +240,15 @@ async function verifyNestedCascade(cdp, baseUrl) {
   assertHexClose(rgbToHex(edgeProbes.shadcnChart2), TOKENS.surfaces.oceanic.light.chart2, 'shadcn --chart2')
   assertHexClose(rgbToHex(edgeProbes.contrastSystemResetBg), TOKENS.surfaces.oceanic.light.background, 'nested data-contrast=system')
   assert.notEqual(edgeProbes.systemCardShadowInsideDark, 'none', 'nested data-theme=system in light OS restores shadow')
+  assertHexClose(rgbToHex(edgeProbes.darkClsBg), TOKENS.surfaces.oceanic.dark.background, '.dark class background')
+  assert.equal(edgeProbes.darkClsCardShadow, 'none', '.dark class removes oceanic card shadow')
+  assert.equal(edgeProbes.darkClsCardRadius, '20px', 'oceanic --kf-card-radius stays 20px')
+  assertHexClose(rgbToHex(edgeProbes.nestedLightInsideDarkBg), TOKENS.surfaces.oceanic.light.background, 'nested [data-theme=light] inside .dark')
+  assert.notEqual(edgeProbes.nestedLightInsideDarkCardShadow, 'none', 'nested [data-theme=light] inside .dark restores card shadow')
+  assert.equal(edgeProbes.slateCardRadius, '12px', 'slate --kf-card-radius is 12px')
+  assert.equal(edgeProbes.slateCardShadow, 'none', 'slate --kf-card-shadow is none')
+  assertHexClose(rgbToHex(edgeProbes.slateCardElevBorder), TOKENS.surfaces.slate.light.borderStrong, 'slate --kf-card-elevated-border')
+  assertHexClose(rgbToHex(edgeProbes.hcElevBorder), TOKENS.surfaces.oceanic.lightHighContrast.border, 'nested data-contrast=more elevated card border')
 }
 
 async function verifyMediaKeyboardAndReflow(cdp) {

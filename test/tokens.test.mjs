@@ -74,12 +74,15 @@ test('CSS layers, shadcn bridge, SCSS, font assets, and 74 Asset Catalog colorse
   assert.match(css, /^@layer kuroform\.tokens,kuroform\.base,kuroform\.components;/m)
   assert.match(css, /light-dark\(/)
   assert.match(css, /\[data-surface="slate"\]/)
+  assert.match(css, /\.dark\b/)
+  assert.match(css, /--kf-card-radius:/)
+  assert.match(css, /--kf-card-shadow:/)
   assert.match(css, /\[data-density="compact"\]/)
   assert.match(css, /prefers-contrast:\s*more/)
   assert.match(css, /prefers-reduced-motion:\s*reduce/)
   assert.ok(!css.includes('!important'))
   assert.ok(!transitionRe.test(css))
-  assert.ok(Buffer.byteLength(css, 'utf8') <= 10240, `web/kuroform.css must be <= 10240 bytes`)
+  assert.ok(Buffer.byteLength(css, 'utf8') <= 11264, `web/kuroform.css must be <= 11264 bytes`)
 
   const comp = readFileSync(resolve(ROOT, 'web/components.css'), 'utf8')
   assert.match(comp, /@layer kuroform\.components/)
@@ -90,6 +93,9 @@ test('CSS layers, shadcn bridge, SCSS, font assets, and 74 Asset Catalog colorse
   const tw = readFileSync(resolve(ROOT, 'web/tailwind.css'), 'utf8')
   assert.match(tw, /@theme inline/)
   assert.match(tw, /--color-primary:\s*var\(--primary\)/)
+  assert.match(tw, /--radius-card:\s*var\(--kf-card-radius\)/)
+  assert.match(tw, /--shadow-card:\s*var\(--kf-card-shadow\)/)
+  assert.match(tw, /--color-card-elevated-border:\s*var\(--kf-card-elevated-border\)/)
   assert.match(tw, /--color-chart-5:\s*var\(--chart5\)/)
   assert.ok(!tw.includes('--color-chart4:'))
 
@@ -209,6 +215,80 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
   assert.equal(sandboxAttrs.get('data-surface'), 'slate')
   runInit(() => '{broken json')
   assert.equal(sandboxAttrs.get('data-density'), 'compact')
+
+  // syncDarkClass synchronizes .dark class cleanly on applyKuroformTheme, readKuroformTheme, and init script
+  const classes = new Set()
+  const darkMockEl = {
+    ...mockEl,
+    classList: {
+      add: (...ks) => ks.forEach((k) => classes.add(k)),
+      remove: (...ks) => ks.forEach((k) => classes.delete(k)),
+      toggle: (k, force) => (force ? classes.add(k) : classes.delete(k)),
+      contains: (k) => classes.has(k),
+    },
+  }
+  applyKuroformTheme(darkMockEl, { surface: 'slate', theme: 'dark', syncDarkClass: true })
+  assert.equal(classes.has('dark'), true)
+  assert.equal(readKuroformTheme(darkMockEl).theme, 'dark')
+
+  // Partial updates without `theme` preserve dark class from the element's current attributes
+  applyKuroformTheme(darkMockEl, { density: 'compact', syncDarkClass: true })
+  assert.equal(classes.has('dark'), true)
+  assert.equal(readKuroformTheme(darkMockEl).theme, 'dark')
+
+  applyKuroformTheme(darkMockEl, { surface: 'slate', theme: 'light', syncDarkClass: true })
+  assert.equal(classes.has('dark'), false)
+
+  // System dark mode sets .dark without losing `theme === 'system'` on readKuroformTheme, and clears when OS flips light
+  const prevWindow = globalThis.window
+  let systemDark = true
+  globalThis.window = { matchMedia: () => ({ matches: systemDark }) }
+  try {
+    applyKuroformTheme(darkMockEl, { theme: 'system', syncDarkClass: true })
+    assert.equal(classes.has('dark'), true)
+    assert.equal(readKuroformTheme(darkMockEl).theme, 'system')
+
+    systemDark = false
+    applyKuroformTheme(darkMockEl, { syncDarkClass: true })
+    assert.equal(classes.has('dark'), false)
+    assert.equal(readKuroformTheme(darkMockEl).theme, 'system')
+  } finally {
+    if (prevWindow === undefined) delete globalThis.window
+    else globalThis.window = prevWindow
+  }
+
+  // watchKuroformSystem also supports legacy Safari addListener / removeListener
+  const legacyListeners = []
+  const legacyWin = {
+    matchMedia: () => ({
+      matches: true,
+      addListener: (fn) => legacyListeners.push(fn),
+      removeListener: (fn) => {
+        const idx = legacyListeners.indexOf(fn)
+        if (idx !== -1) legacyListeners.splice(idx, 1)
+      },
+    }),
+  }
+  const stopLegacy = watchKuroformSystem(() => {}, legacyWin)
+  assert.equal(legacyListeners.length, 3)
+  stopLegacy()
+  assert.equal(legacyListeners.length, 0)
+
+  assert.throws(() => createKuroformInitScript({ syncDarkClass: 'yes' }), RangeError)
+  const syncInit = createKuroformInitScript({ defaultTheme: 'dark', syncDarkClass: true })
+  const syncClasses = new Set()
+  sandboxAttrs.clear()
+  vm.runInNewContext(syncInit, {
+    localStorage: { getItem: () => null },
+    document: {
+      documentElement: {
+        setAttribute: (k, v) => sandboxAttrs.set(k, v),
+        removeAttribute: (k) => sandboxAttrs.delete(k),
+        classList: { toggle: (k, force) => (force ? syncClasses.add(k) : syncClasses.delete(k)) },
+      },
+    },
+  })
+  assert.equal(syncClasses.has('dark'), true)
 })
 
 test('design-lint source and rendered presets emit clean contracts without undefined keys', () => {

@@ -18,6 +18,7 @@ export interface KuroformThemeOptions {
   theme?: KuroformTheme | null | ''
   contrast?: KuroformContrast | null | ''
   density?: KuroformDensity | null | ''
+  syncDarkClass?: boolean
 }
 
 export interface KuroformThemeState {
@@ -39,6 +40,7 @@ export interface KuroformInitScriptOptions {
   defaultTheme?: KuroformTheme
   defaultContrast?: KuroformContrast
   defaultDensity?: KuroformDensity
+  syncDarkClass?: boolean
 }
 
 export declare const SURFACES: readonly KuroformSurface[]

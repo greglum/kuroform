@@ -41,7 +41,7 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 | `background` | `#f7f5ed` | `#091518` | `#edf1f3` | `#131b20` | Canvas background |
 | `panel` | `#edeae0` | `#060f12` | `#e3e9ec` | `#0e1519` | Sidebars, shelves, chrome |
 | `surface` | `#fbfdfc` | `#112327` | `#ffffff` | `#1c272e` | Cards, inputs, list containers |
-| `muted` | `#e2eeeb` | `#183137` | `#e3e9ec` | `#24323b` | Quiet fills, hover states, chips |
+| `muted` | `#e2eeeb` | `#183137` | `#d6dfe4` | `#24323b` | Quiet fills, hover states, chips |
 | `elevated` | `#edf4f1` | `#162a2e` | `#f6f9fa` | `#273640` | Popovers, featured cards |
 | `foreground` | `#112923` | `#eaf5f1` | `#17252b` | `#e5eef2` | Primary text and headings |
 | `mutedForeground` | `#435e55` | `#aac1bc` | `#445a64` | `#a8bac4` | Secondary labels and metadata |
