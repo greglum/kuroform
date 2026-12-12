@@ -169,7 +169,7 @@ function buildKuroformCss(source) {
     buildCoreAliases(aliasedCharts),
     '}',
     ':root,[data-surface],[data-theme],[data-kuroform-theme],[data-shelfwake-theme],[data-contrast],.dark,.design-theme-light,.design-theme-dark{',
-    '  --kf-card-radius:var(--_k,var(--kf-radius-xl)) var(--_o,var(--kf-radius-lg));--kf-card-shadow:var(--_k,var(--_l,var(--kf-shadow-sm)) var(--_d,none)) var(--_o,none);--kf-card-elevated-shadow:var(--_k,var(--_l,var(--kf-shadow-md)) var(--_d,none)) var(--_o,none);--kf-card-elevated-border:var(--_k,var(--border)) var(--_o,var(--border-strong));',
+    '  --kf-card-radius:var(--_k,var(--kf-radius-xl)) var(--_o,var(--kf-radius-lg));--kf-card-shadow:var(--_k,var(--_l,var(--kf-shadow-sm)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);--kf-card-elevated-shadow:var(--_k,var(--_l,var(--kf-shadow-md)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);--kf-card-elevated-border:var(--_k,var(--border)) var(--_o,var(--border-strong));',
     '}',
     '@media (prefers-reduced-motion:reduce){:root{--kf-duration-instant:0ms;--kf-duration-fast:0ms;--kf-duration-base:0ms;--kf-duration-slow:0ms}}',
     '}',
