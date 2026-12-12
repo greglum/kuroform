@@ -20,6 +20,7 @@ import {
   tokens,
   watchKuroformSystem,
 } from '../web/index.mjs'
+import { contrastRatio, parseHex } from '../scripts/lib/color.mjs'
 import {
   kuroformDesignLintPreset,
   kuroformRenderedAuditPreset,
@@ -66,6 +67,22 @@ test('DTCG core, color, resolver, schema, and manifest match tokens/source.json'
   assert.equal(manifest.roles.length, 37)
   assert.ok(manifest.accessibility.slate.darkHighContrast.minTextContrastWcag >= 7.0)
   assert.ok(manifest.accessibility.oceanic.light.apcaBodyOnSurface >= 90)
+
+  const blend15 = (fgHex, bgHex) => {
+    const fg = parseHex(fgHex)
+    const bg = parseHex(bgHex)
+    const hex = fg.map((v, i) => Math.round(v * 0.15 + bg[i] * 0.85).toString(16).padStart(2, '0')).join('')
+    return `#${hex}`
+  }
+  for (const surface of SURFACES) {
+    for (const mode of ['light', 'lightHighContrast']) {
+      const palette = source.surfaces[surface][mode]
+      for (const role of ['primary', 'accent', 'success', 'warning', 'danger']) {
+        const ratio = contrastRatio(palette[role], blend15(palette[role], palette.muted))
+        assert.ok(ratio >= 4.5, `${surface}.${mode}.${role} 15% tint on muted failed AA (${ratio.toFixed(2)})`)
+      }
+    }
+  }
 })
 
 test('CSS layers, shadcn bridge, SCSS, font assets, and 74 Asset Catalog colorsets exist', () => {

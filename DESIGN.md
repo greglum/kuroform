@@ -48,19 +48,19 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 | `border` | `#bdcdc7` | `#37545a` | `#c8d5db` | `#3c4f5a` | Quiet structural hairlines |
 | `borderStrong` | `#768a84` | `#556f74` | `#78868c` | `#63747d` | High-contrast structural borders |
 | `input` | `#627b73` | `#75958f` | `#5d747f` | `#839aa6` | Control and field outlines (>= 3:1) |
-| `primary` | `#176359` | `#80cebc` | `#00655e` | `#6cd6cc` | Primary buttons, active checks |
-| `primaryHover` | `#114b44` | `#a5e1d3` | `#054d48` | `#9be8e0` | Hover fill for primary controls |
+| `primary` | `#176359` | `#80cebc` | `#005a53` | `#6cd6cc` | Primary buttons, active checks |
+| `primaryHover` | `#114b44` | `#a5e1d3` | `#02443f` | `#9be8e0` | Hover fill for primary controls |
 | `primaryForeground` | `#f8fffc` | `#09201b` | `#ffffff` | `#0b1a19` | Text and icons on primary fills |
-| `accent` | `#285779` | `#9fc4e0` | `#1c5a90` | `#98cdf5` | Secondary accents, calendar events |
-| `accentHover` | `#234d6a` | `#abcbe4` | `#194f7f` | `#a4d3f6` | Hover fill for accent controls |
+| `accent` | `#285779` | `#9fc4e0` | `#175183` | `#98cdf5` | Secondary accents, calendar events |
+| `accentHover` | `#234d6a` | `#abcbe4` | `#114069` | `#a4d3f6` | Hover fill for accent controls |
 | `accentForeground` | `#fbfdfc` | `#09201b` | `#ffffff` | `#0b1721` | Text and icons on accent fills |
 | `ring` | `#1b7167` | `#8dd8ca` | `#087e76` | `#9eece4` | Keyboard focus ring |
-| `success` | `#1c6642` | `#7dd9a8` | `#1e663d` | `#86dfa7` | Verified pass states |
+| `success` | `#1c6642` | `#7dd9a8` | `#1a5d36` | `#86dfa7` | Verified pass states |
 | `successForeground` | `#f8fffc` | `#09201b` | `#ffffff` | `#0b1a12` | Text and icons on solid success fills |
-| `warning` | `#854d00` | `#f2c15a` | `#854c00` | `#f5c451` | Overruns, carry counts, cautions |
+| `warning` | `#854d00` | `#f2c15a` | `#784400` | `#f5c451` | Overruns, carry counts, cautions |
 | `warningForeground` | `#fffdf9` | `#1c1300` | `#ffffff` | `#1a1200` | Text and icons on solid warning fills |
-| `danger` | `#9f2d28` | `#ffaaa5` | `#a5261e` | `#ffb0b0` | Errors, destructive actions, live recording |
-| `dangerHover` | `#8c2823` | `#ffb4b0` | `#91211a` | `#ffb9b9` | Hover fill for danger controls |
+| `danger` | `#9f2d28` | `#ffaaa5` | `#982119` | `#ffb0b0` | Errors, destructive actions, live recording |
+| `dangerHover` | `#8c2823` | `#ffb4b0` | `#7d1912` | `#ffb9b9` | Hover fill for danger controls |
 | `dangerForeground` | `#fffafa` | `#240706` | `#ffffff` | `#240808` | Text and icons on solid danger fills |
 | `ai` | `#563eb0` | `#c6b5ff` | `#5941b2` | `#cbbaff` | Audit cues for machine-authored mutations |
 | `aiForeground` | `#fcfaff` | `#130b2e` | `#ffffff` | `#130b2e` | Text and icons on solid AI fills |
@@ -70,9 +70,9 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 | `warningSubtle` | `#eae4d9` | `#31392e` | `#eee6db` | `#3a3d33` | Tinted surface for caution callouts/badges |
 | `dangerSubtle` | `#eee0de` | `#323639` | `#f2e1e0` | `#3c3a40` | Tinted surface for error callouts/badges |
 | `aiSubtle` | `#e4e2f1` | `#2a3745` | `#e8e4f4` | `#353c4b` | Tinted surface for AI audit callouts/badges |
-| `chart1` | `#176359` | `#80cebc` | `#00655e` | `#6cd6cc` | Primary visualization series |
-| `chart2` | `#285779` | `#9fc4e0` | `#1c5a90` | `#98cdf5` | Secondary visualization series |
-| `chart3` | `#854d00` | `#f2c15a` | `#854c00` | `#f5c451` | Warning visualization series |
+| `chart1` | `#176359` | `#80cebc` | `#005a53` | `#6cd6cc` | Primary visualization series |
+| `chart2` | `#285779` | `#9fc4e0` | `#175183` | `#98cdf5` | Secondary visualization series |
+| `chart3` | `#854d00` | `#f2c15a` | `#784400` | `#f5c451` | Warning visualization series |
 | `chart4` | `#563eb0` | `#c6b5ff` | `#5941b2` | `#cbbaff` | Agent-attributed visualization series |
 | `chart5` | `#6c4b23` | `#dba872` | `#6c4b23` | `#dba872` | Warm coastal contrast series |
 
