@@ -11,7 +11,7 @@ In `v0.1.0`, `web/shelfwake.css` emitted 8 unlayered palette blocks totaling 17.
 ## Decision
 
 1. Wrap all generated web tokens in `@layer kuroform.tokens` and all opt-in UI primitives in `@layer kuroform.base` and `@layer kuroform.components`.
-2. Use standard CSS `color-scheme` + `light-dark()` paired with `--_k` / `--_o` surface space toggles and `--_h` / `--_s` contrast space toggles so all 37 roles x 2 surfaces x 4 appearances compile into one unified rule under 10 KiB uncompressed (10,081 bytes / 2.7 KiB gzipped) while supporting arbitrary DOM nesting depth.
+2. Use standard CSS `color-scheme` + `light-dark()` paired with `--_k` / `--_o` surface space toggles, `--_l` / `--_d` theme space toggles (matching `[data-theme]` and `.dark`), and `--_h` / `--_s` contrast space toggles so all 37 roles x 2 surfaces x 4 appearances plus `--kf-card-*` surface-adaptive card tokens compile into one unified rule under 11 KiB uncompressed while supporting arbitrary DOM nesting depth.
 3. Enforce flat cards (`box-shadow: none`, `border-color: var(--border-strong)` on elevated cards) under `[data-surface="slate"]`, and omit card drop shadows in Oceanic Dark so Web and SwiftUI match.
 
 ## Consequences

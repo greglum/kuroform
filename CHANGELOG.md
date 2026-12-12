@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Added
+- Exposed surface-adaptive card CSS variables (`--kf-card-radius`, `--kf-card-shadow`, `--kf-card-elevated-shadow`, `--kf-card-elevated-border`) in `web/kuroform.css` and Tailwind theme utilities (`rounded-card`, `shadow-card`, `shadow-card-elevated`, `border-card-elevated-border`) in `web/tailwind.css`.
+- Added native `.dark` class selector support in `web/kuroform.css`, `web/shadcn.css`, and `web/compat/shelfwake.css`, plus opt-in `syncDarkClass` in `applyKuroformTheme` and `createKuroformInitScript` while keeping `readKuroformTheme` attribute-faithful.
+- Documented Tailwind CSS v4 integration lessons (`:root` defaulting to `oceanic`, `.dark` synchronization and nested light opt-out, `--kf-card-*`, `--accent` vs `--kf-accent`, z-index scales, `watchKuroformSystem`, and sandboxed `localStorage`) in [docs/porting/web-react-tailwind.md](docs/porting/web-react-tailwind.md).
+
+### Fixed
+- Separated `slate` light (`panel: #e3e9ec`, `muted: #d6dfe4`) and light high-contrast (`panel: #e5ebee`, `muted: #d7e1e6`) fills so hover/chip surfaces remain visually distinct inside Slate sidebars.
+- Guarded `watchKuroformSystem` listener registration for constrained test/WebView environments and added legacy `addListener`/`removeListener` fallback for Safari.
+
 ## [0.2.0] - 2026-12-10
 
 ### Added

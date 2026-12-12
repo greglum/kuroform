@@ -2,7 +2,7 @@
 @import "../kuroform.css";
 
 @layer kuroform.tokens {
-  :root, [data-surface], [data-theme], [data-shelfwake-theme], [data-kuroform-theme], [data-contrast], [data-density], .design-theme-light, .design-theme-dark {
+  :root, [data-surface], [data-theme], [data-shelfwake-theme], [data-kuroform-theme], [data-contrast], [data-density], .dark, .design-theme-light, .design-theme-dark {
   --sw-background: var(--background);
   --sw-panel: var(--panel);
   --sw-surface: var(--surface);
