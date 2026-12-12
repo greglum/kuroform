@@ -182,6 +182,7 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
 
   // createKuroformInitScript validates inputs and sets attributes safely in sandbox
   assert.throws(() => createKuroformInitScript({ storageKey: 'bad";alert(1)//' }), RangeError)
+  assert.throws(() => createKuroformInitScript({ storageKey: { toString: () => 'ok' } }), RangeError)
   assert.throws(() => createKuroformInitScript({ defaultSurface: 'neon' }), RangeError)
   const script = createKuroformInitScript({ defaultSurface: 'slate', defaultDensity: 'compact' })
   const sandboxAttrs = new Map()

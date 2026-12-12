@@ -9,6 +9,7 @@ export const DENSITIES = Object.freeze(['comfortable', 'compact'])
 export const APPEARANCES = Object.freeze(['light', 'dark', 'lightHighContrast', 'darkHighContrast'])
 
 const STORAGE_KEY_PATTERN = /^[a-zA-Z0-9._:-]{1,64}$/
+const SCRIPT_ESCAPE_MAP = { '<': '\\u003C', '>': '\\u003E', '/': '\\u002F', '\u2028': '\\u2028', '\u2029': '\\u2029' }
 
 function isRootElement(el) {
   return typeof document !== 'undefined' && el === document.documentElement
@@ -132,7 +133,7 @@ export function createKuroformInitScript({
   defaultDensity = 'comfortable',
   syncDarkClass = false,
 } = {}) {
-  if (!STORAGE_KEY_PATTERN.test(storageKey)) {
+  if (typeof storageKey !== 'string' || !STORAGE_KEY_PATTERN.test(storageKey)) {
     throw new RangeError(`Invalid storageKey: ${String(storageKey)}`)
   }
   if (!SURFACES.includes(defaultSurface)) {
@@ -157,7 +158,7 @@ export function createKuroformInitScript({
     defaultContrast,
     defaultDensity,
     syncDarkClass,
-  })
+  }).replace(/[<>/\u2028\u2029]/g, (ch) => SCRIPT_ESCAPE_MAP[ch])
   return `(() => {var c=${cfg};var d=document.documentElement;var s={};try{var raw=localStorage.getItem(c.storageKey);var p=raw?JSON.parse(raw):null;if(p&&typeof p==='object')s=p;}catch(_){}var sf=s.surface==='slate'||s.surface==='oceanic'?s.surface:c.defaultSurface;var th=s.theme==='light'||s.theme==='dark'||s.theme==='system'?s.theme:c.defaultTheme;var ct=s.contrast==='normal'||s.contrast==='more'||s.contrast==='system'?s.contrast:c.defaultContrast;var dn=s.density==='compact'||s.density==='comfortable'?s.density:c.defaultDensity;if(sf==='slate')d.setAttribute('data-surface','slate');else d.removeAttribute('data-surface');if(th!=='system')d.setAttribute('data-theme',th);else d.removeAttribute('data-theme');if(ct!=='system')d.setAttribute('data-contrast',ct);else d.removeAttribute('data-contrast');if(dn==='compact')d.setAttribute('data-density','compact');else d.removeAttribute('data-density');if(c.syncDarkClass&&d.classList){var dk=th==='dark'||(th==='system'&&typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches);d.classList.toggle('dark',dk);}})();`
 }
 
