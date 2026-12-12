@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { findChromeBinary, launchPageCdp, startStaticServer } from './lib/cdp.mjs'
 import { contrastRatio } from './lib/color.mjs'
+import { verifyNestedCascade } from './lib/verify-browser-probes.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const TOKENS = JSON.parse(readFileSync(resolve(ROOT, 'tokens/source.json'), 'utf8'))
@@ -116,145 +117,6 @@ async function verifyEightModes(cdp) {
   return checkedModes
 }
 
-async function verifyNestedCascade(cdp, baseUrl) {
-  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
-  const nested = await cdp.evalExpr(`(async () => {
-    document.documentElement.setAttribute('data-surface', 'oceanic');
-    document.documentElement.setAttribute('data-theme', 'light');
-    document.documentElement.setAttribute('data-contrast', 'normal');
-    const outer = document.createElement('div');
-    outer.setAttribute('data-surface', 'slate');
-    outer.setAttribute('data-theme', 'dark');
-    outer.setAttribute('data-contrast', 'more');
-    const inner = document.createElement('div');
-    inner.setAttribute('data-surface', 'oceanic');
-    inner.setAttribute('data-theme', 'light');
-    inner.setAttribute('data-contrast', 'normal');
-    inner.style.backgroundColor = 'var(--background)';
-    inner.style.color = 'var(--primary)';
-    const innerHc = document.createElement('div');
-    innerHc.setAttribute('data-contrast', 'more');
-    innerHc.style.backgroundColor = 'var(--background)';
-    innerHc.style.color = 'var(--primary)';
-    const innerCard = document.createElement('div');
-    innerCard.className = 'kf-card';
-    inner.append(innerHc, innerCard);
-
-    const sameElSlate = document.createElement('div');
-    sameElSlate.setAttribute('data-surface', 'slate');
-    sameElSlate.setAttribute('data-contrast', 'more');
-    sameElSlate.style.backgroundColor = 'var(--background)';
-    sameElSlate.style.color = 'var(--primary)';
-    const oceanicWrap = document.createElement('div');
-    oceanicWrap.setAttribute('data-surface', 'oceanic');
-    oceanicWrap.setAttribute('data-theme', 'light');
-    oceanicWrap.appendChild(sameElSlate);
-
-    const compatLink = document.createElement('link');
-    compatLink.rel = 'stylesheet';
-    compatLink.href = ${JSON.stringify(`${baseUrl}/web/compat/shelfwake.css`)};
-    document.head.appendChild(compatLink);
-    await new Promise((r) => { compatLink.onload = r; });
-    const compatProbe = document.createElement('div');
-    compatProbe.setAttribute('data-contrast', 'more');
-    compatProbe.style.color = 'var(--sw-primary)';
-    compatProbe.style.backgroundColor = 'var(--sw-danger)';
-    document.body.append(outer, oceanicWrap, compatProbe);
-    outer.appendChild(inner);
-    const out = {
-      slateDarkBg: getComputedStyle(document.getElementById('nested-slate-dark')).backgroundColor,
-      slateDarkBtnBg: getComputedStyle(document.getElementById('nested-primary-btn')).backgroundColor,
-      slateDarkCardShadow: getComputedStyle(document.getElementById('nested-slate-card')).boxShadow,
-      innerOceanicLightBg: getComputedStyle(inner).backgroundColor,
-      innerOceanicLightPrimary: getComputedStyle(inner).color,
-      threeLevelHcBg: getComputedStyle(innerHc).backgroundColor,
-      threeLevelHcPrimary: getComputedStyle(innerHc).color,
-      nestedOceanicCardShadow: getComputedStyle(innerCard).boxShadow,
-      nestedOceanicCardRadius: getComputedStyle(innerCard).borderTopLeftRadius,
-      oceanicToSlateHcBg: getComputedStyle(sameElSlate).backgroundColor,
-      oceanicToSlateHcPrimary: getComputedStyle(sameElSlate).color,
-      compatPrimaryHc: getComputedStyle(compatProbe).color,
-      compatDangerHc: getComputedStyle(compatProbe).backgroundColor,
-    };
-    outer.remove();
-    oceanicWrap.remove();
-    compatProbe.remove();
-    compatLink.remove();
-    return out;
-  })()`)
-  const FLAT_SHADOW = 'rgba(0, 0, 0, 0) 0px 0px 0px 0px'
-  assertHexClose(rgbToHex(nested.slateDarkBg), TOKENS.surfaces.slate.dark.background, 'Nested Slate Dark background')
-  assertHexClose(rgbToHex(nested.slateDarkBtnBg), TOKENS.surfaces.slate.dark.primary, 'Nested Slate Dark primary')
-  assert.equal(nested.slateDarkCardShadow, FLAT_SHADOW)
-  assertHexClose(rgbToHex(nested.innerOceanicLightBg), TOKENS.surfaces.oceanic.light.background, 'dark > light background')
-  assertHexClose(rgbToHex(nested.innerOceanicLightPrimary), TOKENS.surfaces.oceanic.light.primary, 'dark > light primary')
-  assertHexClose(rgbToHex(nested.threeLevelHcBg), TOKENS.surfaces.oceanic.lightHighContrast.background, 'slate > oceanic > contrast bg')
-  assertHexClose(rgbToHex(nested.threeLevelHcPrimary), TOKENS.surfaces.oceanic.lightHighContrast.primary, 'slate > oceanic > contrast primary')
-  assert.ok(nested.nestedOceanicCardShadow !== 'none' && nested.nestedOceanicCardShadow !== FLAT_SHADOW, 'Nested Oceanic card inside Slate must restore shadow')
-  assert.equal(nested.nestedOceanicCardRadius, '20px', 'Nested Oceanic card inside Slate must restore 20px radius')
-  assertHexClose(rgbToHex(nested.oceanicToSlateHcBg), TOKENS.surfaces.slate.lightHighContrast.background, 'oceanic > slate+contrast bg')
-  assertHexClose(rgbToHex(nested.oceanicToSlateHcPrimary), TOKENS.surfaces.slate.lightHighContrast.primary, 'oceanic > slate+contrast primary')
-  assertHexClose(rgbToHex(nested.compatPrimaryHc), TOKENS.surfaces.oceanic.lightHighContrast.primary, 'compat --sw-primary HC')
-  assertHexClose(rgbToHex(nested.compatDangerHc), TOKENS.surfaces.oceanic.lightHighContrast.danger, 'compat --sw-danger HC')
-
-  const twBg = await cdp.evalExpr(`(async () => {
-    const frame = document.createElement('iframe');
-    frame.srcdoc = '<!doctype html><style>@layer theme, base, kuroform.tokens, kuroform.base, kuroform.components, components, utilities;</style>'
-      + '<link rel="stylesheet" href="' + ${JSON.stringify(`${baseUrl}/web/kuroform.css`)} + '">'
-      + '<link rel="stylesheet" href="' + ${JSON.stringify(`${baseUrl}/web/components.css`)} + '">'
-      + '<style>@layer utilities { .tw-probe { background-color: rgb(12, 34, 56); } }</style>'
-      + '<button class="kf-btn kf-btn-primary tw-probe" id="p">Probe</button>';
-    document.body.appendChild(frame);
-    await new Promise((r) => { frame.onload = r; });
-    const bg = frame.contentWindow.getComputedStyle(frame.contentDocument.getElementById('p')).backgroundColor;
-    frame.remove();
-    return bg;
-  })()`)
-  assert.equal(twBg, 'rgb(12, 34, 56)', 'Pre-declared @layer utilities must override @layer kuroform.components')
-
-  const edgeProbes = await cdp.evalExpr(`(async () => {
-    const f = document.createElement('iframe');
-    const link = (p) => '<link rel="stylesheet" href="' + ${JSON.stringify(baseUrl)} + p + '">';
-    f.srcdoc = '<!doctype html>' + link('/web/kuroform.css') + link('/web/shadcn.css') + link('/web/components.css')
-      + '<div id="sprobe" style="background:var(--accent);color:var(--kf-accent);border-color:var(--chart2)"></div>'
-      + '<div data-contrast="more"><div id="csys" data-contrast="system" style="background:var(--background)"></div></div>'
-      + '<div data-theme="dark"><div data-theme="system"><div id="tsys" class="kf-card">Card</div></div></div>'
-      + '<div id="darkCls" class="dark" style="background:var(--background)"><div id="dCard" class="kf-card"></div><div data-theme="light" id="dLight" style="background:var(--background)"><div id="dlCard" class="kf-card"></div></div></div>'
-      + '<div data-surface="slate" id="sCard" style="border-radius:var(--kf-card-radius);box-shadow:var(--kf-card-shadow);border:1px solid var(--kf-card-elevated-border)"></div>'
-      + '<div data-surface="slate" id="sRing" style="box-shadow:0 0 0 3px rgb(8, 126, 118), var(--kf-card-shadow)"></div>'
-      + '<div data-contrast="more"><div id="hcElev" class="kf-card kf-card-elevated"></div></div>';
-    document.body.appendChild(f);
-    await new Promise((r) => { f.onload = r; });
-    const g = (id) => f.contentWindow.getComputedStyle(f.contentDocument.getElementById(id));
-    const [sCs, cSysCs, tSysCs, dClsCs, dCardCs, dLightCs, dlCardCs, sCardCs, sRingCs, hcElevCs] = ['sprobe', 'csys', 'tsys', 'darkCls', 'dCard', 'dLight', 'dlCard', 'sCard', 'sRing', 'hcElev'].map(g);
-    const out = {
-      shadcnAccentMuted: sCs.backgroundColor, shadcnKfAccent: sCs.color, shadcnChart2: sCs.borderTopColor,
-      contrastSystemResetBg: cSysCs.backgroundColor, systemCardShadowInsideDark: tSysCs.boxShadow,
-      darkClsBg: dClsCs.backgroundColor, darkClsCardShadow: dCardCs.boxShadow, darkClsCardRadius: dCardCs.borderTopLeftRadius,
-      nestedLightInsideDarkBg: dLightCs.backgroundColor, nestedLightInsideDarkCardShadow: dlCardCs.boxShadow,
-      slateCardRadius: sCardCs.borderTopLeftRadius, slateCardShadow: sCardCs.boxShadow, slateCardElevBorder: sCardCs.borderTopColor,
-      slateRingShadow: sRingCs.boxShadow, hcElevBorder: hcElevCs.borderTopColor,
-    };
-    f.remove();
-    return out;
-  })()`)
-  assertHexClose(rgbToHex(edgeProbes.shadcnAccentMuted), TOKENS.surfaces.oceanic.light.muted, 'shadcn --accent')
-  assertHexClose(rgbToHex(edgeProbes.shadcnKfAccent), TOKENS.surfaces.oceanic.light.accent, 'shadcn --kf-accent')
-  assertHexClose(rgbToHex(edgeProbes.shadcnChart2), TOKENS.surfaces.oceanic.light.chart2, 'shadcn --chart2')
-  assertHexClose(rgbToHex(edgeProbes.contrastSystemResetBg), TOKENS.surfaces.oceanic.light.background, 'nested data-contrast=system')
-  assert.ok(edgeProbes.systemCardShadowInsideDark !== 'none' && edgeProbes.systemCardShadowInsideDark !== FLAT_SHADOW, 'nested data-theme=system in light OS restores shadow')
-  assertHexClose(rgbToHex(edgeProbes.darkClsBg), TOKENS.surfaces.oceanic.dark.background, '.dark class background')
-  assert.equal(edgeProbes.darkClsCardShadow, FLAT_SHADOW, '.dark class flattens oceanic card shadow')
-  assert.equal(edgeProbes.darkClsCardRadius, '20px', 'oceanic --kf-card-radius stays 20px')
-  assertHexClose(rgbToHex(edgeProbes.nestedLightInsideDarkBg), TOKENS.surfaces.oceanic.light.background, 'nested [data-theme=light] inside .dark')
-  assert.ok(edgeProbes.nestedLightInsideDarkCardShadow !== 'none' && edgeProbes.nestedLightInsideDarkCardShadow !== FLAT_SHADOW, 'nested [data-theme=light] inside .dark restores card shadow')
-  assert.equal(edgeProbes.slateCardRadius, '12px', 'slate --kf-card-radius is 12px')
-  assert.equal(edgeProbes.slateCardShadow, FLAT_SHADOW, 'slate --kf-card-shadow is transparent zero shadow')
-  assert.ok(edgeProbes.slateRingShadow.includes('rgb(8, 126, 118)'), 'focus ring composes alongside flat --kf-card-shadow')
-  assertHexClose(rgbToHex(edgeProbes.slateCardElevBorder), TOKENS.surfaces.slate.light.borderStrong, 'slate --kf-card-elevated-border')
-  assertHexClose(rgbToHex(edgeProbes.hcElevBorder), TOKENS.surfaces.oceanic.lightHighContrast.border, 'nested data-contrast=more elevated card border')
-}
-
 async function verifyMediaKeyboardAndReflow(cdp) {
   await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
   assert.notEqual(await cdp.evalExpr(`getComputedStyle(document.getElementById('btn-primary')).transitionDuration`), '0s')
@@ -358,7 +220,7 @@ async function runChecks() {
 
     await verifyStructureAndFont(cdp)
     const checkedModes = await verifyEightModes(cdp)
-    await verifyNestedCascade(cdp, baseUrl)
+    await verifyNestedCascade(cdp, baseUrl, { tokens: TOKENS, rgbToHex, assertHexClose })
     const targetHeight = await verifyMediaKeyboardAndReflow(cdp)
 
     const errs = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error'))

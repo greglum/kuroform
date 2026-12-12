@@ -44,6 +44,27 @@ public enum KuroformDensity: String, CaseIterable, Sendable {
         case .compact: 10
         }
     }
+
+    public var controlHeight: CGFloat {
+        switch self {
+        case .comfortable: 36
+        case .compact: 32
+        }
+    }
+
+    public var tableHeadHeight: CGFloat {
+        switch self {
+        case .comfortable: 40
+        case .compact: 32
+        }
+    }
+
+    public var tableCellVerticalPadding: CGFloat {
+        switch self {
+        case .comfortable: 12
+        case .compact: 8
+        }
+    }
 }
 
 public enum KuroformSpacing {

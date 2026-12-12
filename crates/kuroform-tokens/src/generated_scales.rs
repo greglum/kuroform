@@ -52,6 +52,9 @@ pub struct DensityMetrics {
     pub card_pad_px: u16,
     pub control_pad_y_px: u16,
     pub control_pad_x_px: u16,
+    pub control_height_px: u16,
+    pub table_head_height_px: u16,
+    pub table_cell_pad_y_px: u16,
 }
 
 pub const DENSITY_COMFORTABLE: DensityMetrics = DensityMetrics {
@@ -60,6 +63,9 @@ pub const DENSITY_COMFORTABLE: DensityMetrics = DensityMetrics {
     card_pad_px: 16,
     control_pad_y_px: 7,
     control_pad_x_px: 14,
+    control_height_px: 36,
+    table_head_height_px: 40,
+    table_cell_pad_y_px: 12,
 };
 
 pub const DENSITY_COMPACT: DensityMetrics = DensityMetrics {
@@ -68,4 +74,7 @@ pub const DENSITY_COMPACT: DensityMetrics = DensityMetrics {
     card_pad_px: 12,
     control_pad_y_px: 5,
     control_pad_x_px: 10,
+    control_height_px: 32,
+    table_head_height_px: 32,
+    table_cell_pad_y_px: 8,
 };

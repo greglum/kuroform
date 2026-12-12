@@ -260,6 +260,12 @@ mod tests {
         assert_eq!(radius::LG, 12);
         assert_eq!(DENSITY_COMFORTABLE.card_pad_px, 16);
         assert_eq!(DENSITY_COMPACT.card_pad_px, 12);
+        assert_eq!(DENSITY_COMFORTABLE.control_height_px, 36);
+        assert_eq!(DENSITY_COMPACT.control_height_px, 32);
+        assert_eq!(DENSITY_COMFORTABLE.table_head_height_px, 40);
+        assert_eq!(DENSITY_COMPACT.table_head_height_px, 32);
+        assert_eq!(DENSITY_COMFORTABLE.table_cell_pad_y_px, 12);
+        assert_eq!(DENSITY_COMPACT.table_cell_pad_y_px, 8);
         assert_eq!(motion::DURATION_BASE_MS, 180);
     }
 }

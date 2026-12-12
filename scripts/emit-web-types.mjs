@@ -25,6 +25,9 @@ export interface KuroformDensitySpec {
   cardPadPx: number
   controlPadYPx: number
   controlPadXPx: number
+  controlHeightPx: number
+  tableHeadHeightPx: number
+  tableCellPadYPx: number
 }
 
 export interface KuroformTypeScaleSpec {

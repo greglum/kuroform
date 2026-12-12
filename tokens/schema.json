@@ -195,13 +195,19 @@
     "densityMode": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["fontSizeBodyPx", "rowPadYPx", "cardPadPx", "controlPadYPx", "controlPadXPx"],
+      "required": [
+        "fontSizeBodyPx", "rowPadYPx", "cardPadPx", "controlPadYPx", "controlPadXPx",
+        "controlHeightPx", "tableHeadHeightPx", "tableCellPadYPx"
+      ],
       "properties": {
         "fontSizeBodyPx": { "type": "integer", "minimum": 10, "maximum": 65535 },
         "rowPadYPx": { "type": "integer", "minimum": 0, "maximum": 65535 },
         "cardPadPx": { "type": "integer", "minimum": 4, "maximum": 65535 },
         "controlPadYPx": { "type": "integer", "minimum": 2, "maximum": 65535 },
-        "controlPadXPx": { "type": "integer", "minimum": 4, "maximum": 65535 }
+        "controlPadXPx": { "type": "integer", "minimum": 4, "maximum": 65535 },
+        "controlHeightPx": { "type": "integer", "minimum": 24, "maximum": 65535 },
+        "tableHeadHeightPx": { "type": "integer", "minimum": 20, "maximum": 65535 },
+        "tableCellPadYPx": { "type": "integer", "minimum": 2, "maximum": 65535 }
       }
     },
     "elevationMode": {
