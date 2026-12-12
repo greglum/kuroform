@@ -7,8 +7,8 @@
     --popover-foreground: var(--foreground);
     --secondary: var(--muted);
     --secondary-foreground: var(--foreground);
-    --kf-accent:var(--_k,var(--_h,light-dark(#1a4261,#b8daf5)) var(--_s,light-dark(#285779,#9fc4e0))) var(--_o,var(--_h,light-dark(#114370,#b5dfff)) var(--_s,light-dark(#1c5a90,#98cdf5)));
-    --chart2:var(--_k,var(--_h,light-dark(#1a4261,#b8daf5)) var(--_s,light-dark(#285779,#9fc4e0))) var(--_o,var(--_h,light-dark(#114370,#b5dfff)) var(--_s,light-dark(#1c5a90,#98cdf5)));
+    --kf-accent:var(--_k,var(--_h,light-dark(#1a4261,#b8daf5)) var(--_s,light-dark(#285779,#9fc4e0))) var(--_o,var(--_h,light-dark(#114370,#b5dfff)) var(--_s,light-dark(#175183,#98cdf5)));
+    --chart2:var(--_k,var(--_h,light-dark(#1a4261,#b8daf5)) var(--_s,light-dark(#285779,#9fc4e0))) var(--_o,var(--_h,light-dark(#114370,#b5dfff)) var(--_s,light-dark(#175183,#98cdf5)));
     --accent: var(--muted);
     --accent-foreground: var(--foreground);
     --chart-1: var(--chart1);
